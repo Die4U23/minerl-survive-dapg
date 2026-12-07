@@ -25,15 +25,14 @@ Seed 71 illustrates what survival time alone can miss. After digging a shaft, th
 
 ## Quick start
 
-Run these commands from the repository root in a configured Python environment. The daytime script runs in the mock environment without a trained checkpoint or a Minecraft instance. The evaluation writes `runs/readme-daytime/eval_daytime.json`.
+Run this command from the repository root in a configured Python environment. The daytime script runs in the mock environment without a trained checkpoint or a Minecraft instance. The evaluation writes `runs/readme-daytime/eval_daytime.json`.
 
 ```bash
-python -m pytest -q
 python scripts/mcrl.py eval --env mock --agent daytime --seeds 11 \
   --action-repeat 1 --workers 1 --run runs/readme-daytime
 ```
 
-The tested Minecraft setup uses x86_64 Linux under WSL2, Python 3.8, JDK 8, Xvfb, NumPy 1.23.5 and CPU PyTorch 2.4.1. Running the game also requires the course-provided `minerl-0.4.4-cp38-cp38-linux_x86_64.whl`. See the [course setup instructions (Chinese)](Homework2-Minecraft.md) and [Python requirements](requirements.txt).
+The tested Minecraft setup uses x86_64 Linux under WSL2, Python 3.8, JDK 8, Xvfb, NumPy 1.23.5 and CPU PyTorch 2.4.1. Running the game also requires the course-provided `minerl-0.4.4-cp38-cp38-linux_x86_64.whl`. The remaining Python dependencies are listed in [requirements.txt](requirements.txt).
 
 ## Code map
 

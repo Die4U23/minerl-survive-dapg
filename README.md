@@ -28,12 +28,11 @@
 在仓库根目录、已配置的 Python 环境中执行。以下命令可直接测试白天脚本，无需训练权重或启动 Minecraft。评测结果写入 `runs/readme-daytime/eval_daytime.json`。
 
 ```bash
-python -m pytest -q
 python scripts/mcrl.py eval --env mock --agent daytime --seeds 11 \
   --action-repeat 1 --workers 1 --run runs/readme-daytime
 ```
 
-已验证的真机环境为 x86_64 Linux / WSL2、Python 3.8、JDK 8、Xvfb、NumPy 1.23.5 和 PyTorch 2.4.1 CPU 版。真机运行还需要从课程渠道获取 `minerl-0.4.4-cp38-cp38-linux_x86_64.whl`。安装步骤见[课程环境说明](Homework2-Minecraft.md)，Python 依赖见[requirements.txt](requirements.txt)。
+已验证的真机环境为 x86_64 Linux / WSL2、Python 3.8、JDK 8、Xvfb、NumPy 1.23.5 和 PyTorch 2.4.1 CPU 版。真机运行还需要从课程渠道获取 `minerl-0.4.4-cp38-cp38-linux_x86_64.whl`。其余 Python 依赖见 [requirements.txt](requirements.txt)。
 
 ## 代码入口
 

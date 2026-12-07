@@ -4,7 +4,6 @@ __pycache__/
 venv/
 results/
 *.json
-!tests/fixtures/*.json
 .pytest_cache/
 .mypy_cache/
 release/
@@ -28,3 +27,19 @@ scripts/skill_eval.py
 scripts/summarize_experiments.py
 scripts/train_resolutions.py
 scripts/train_skills.py
+
+# Local development and upstream course materials
+/AGENTS.md
+/tests/
+/pytest.ini
+/Homework2-Minecraft.md
+/CHANGELOG.md
+/submission_template.py
+/scripts/check_mock_dagger.py
+/scripts/check_route1_mock.py
+/scripts/check_temperature.py
+/scripts/day2_*.py
+/scripts/diagnose_mock_bc.py
+/scripts/probe_instance.py
+/scripts/probe_wheel.sh
+/scripts/verify_submission.py
