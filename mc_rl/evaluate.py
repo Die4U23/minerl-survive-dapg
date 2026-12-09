@@ -34,9 +34,9 @@ def _make_agent(kind, checkpoint, task, seed, device, pov_size=64):
     if kind in ("policy", "policy_safe"):
         from mc_rl.models import load_checkpoint
 
-        model, _ = load_checkpoint(checkpoint, device)
+        model, meta = load_checkpoint(checkpoint, device)
         return PolicyAgent(model, task=task, device=device, seed=seed, pov_size=pov_size,
-                           water_guard=kind == "policy_safe")
+                           water_guard=kind == "policy_safe", dig_pulses=meta.get("dig_pulses", meta.get("cfg", {}).get("dig_pulses", 6)))
     if kind in ("random_macro", "random_safe"):
         return RandomMacroAgent(task=task, seed=seed, water_guard=kind == "random_safe")
     if kind == "daytime":

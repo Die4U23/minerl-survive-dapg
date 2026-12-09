@@ -159,8 +159,20 @@ def load_demos(paths, drop_tasks=(), drop_from=()):
     return {key: np.concatenate(value) for key, value in parts.items()}
 
 
+def subsample_shelter_wait(wait, fraction, rng):
+    """Retain every active decision and a reproducible fraction of confirmed idle labels."""
+    if not 0 < fraction <= 1:
+        raise ValueError("wait retention must be in (0, 1]")
+    idle = np.flatnonzero(wait)
+    keep = np.ones(len(wait), dtype=bool)
+    if len(idle) and fraction < 1:
+        keep[idle] = False
+        keep[rng.choice(idle, size=max(1, round(len(idle) * fraction)), replace=False)] = True
+    return keep
+
+
 def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, device="cuda",
-             balance=0.5, log_fn=print, val_frac=0.05, seed=0):
+             balance=0.5, log_fn=print, val_frac=0.05, seed=0, validation_seeds=None, skill_weight_cap=None):
     """带类别重加权的交叉熵。balance=0 不加权，1 完全按类别频率倒数加权。"""
     from mc_rl.features import vector_size
 
@@ -192,9 +204,16 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
     train_idx = np.concatenate([np.arange(s, min(s + block, n)) for s in starts[~is_val]]) \
         if (~is_val).any() else val_idx.copy()
     split = "legacy_contiguous_blocks"
+    if validation_seeds is not None and "groups" not in data:
+        raise ValueError("explicit validation seeds require world groups")
     if "groups" in data:
         # 同一世界种子的所有轨迹固定落在一侧；DAgger 追加数据也不改变旧种子的归属。
-        is_val = (data["groups"] % period) == 1
+        if validation_seeds is None:
+            is_val = (data["groups"] % period) == 1
+        else:
+            if not set(validation_seeds).issubset(set(data["groups"])):
+                raise ValueError("a requested validation seed has no data")
+            is_val = np.isin(data["groups"], validation_seeds)
         if not is_val.any() or is_val.all():
             raise ValueError(f"Need train and held-out seeds: use seeds with both seed % {period} == 1 and != 1")
         train_idx, val_idx = np.flatnonzero(~is_val), np.flatnonzero(is_val)
@@ -203,6 +222,15 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
     freq = counts / max(counts.sum(), 1)
     weights = np.where(counts > 0, (1.0 / np.maximum(freq, 1e-6)) ** balance, 0.0)
     weights = weights / max((weights * freq).sum(), 1e-8)
+    if skill_weight_cap is not None:
+        if not np.isfinite(skill_weight_cap) or skill_weight_cap < 1:
+            raise ValueError("skill_weight_cap must be finite and at least one")
+        smoothed = (counts + 1) / (counts.sum() + NUM_MACROS)
+        weights = np.where(counts > 0, smoothed ** -balance, 0.0)
+        skill = [m.startswith(("craft_", "equip_", "place_")) or
+                 m in ("chop", "attack", "dig_down", "seal_above", "forward_jump", "eat") for m in MACROS]
+        weights[np.asarray(skill) & (freq < 0.05)] *= 1.5
+        weights = np.minimum(weights / (weights * freq).sum(), skill_weight_cap)
     class_w = torch.as_tensor(weights, dtype=torch.float32, device=device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     history = []

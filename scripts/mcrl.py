@@ -41,6 +41,7 @@ def _vec(args, expert=True):
     spec = {
         "kind": args.env,
         "privileged": True,
+        "dig_pulses": getattr(args, "dig_pulses", 6),
         "expert": expert,
         "action_repeat": args.action_repeat,
         "display": os.environ.get("DISPLAY"),
@@ -181,7 +182,8 @@ def cmd_ppo(args):
     device = _device(args)
     init = None
     if args.init:
-        init, _ = load_checkpoint(args.init, device, upgrade=True)
+        init, meta = load_checkpoint(args.init, device, upgrade=True)
+        args.dig_pulses = meta.get("dig_pulses", meta.get("cfg", {}).get("dig_pulses", 6))
         _model_resolution(args, init)
         log(f"从 {args.init} 初始化")
     cfg = {k: getattr(args, k) for k in ("num_envs", "rollout_steps", "epochs", "minibatch", "gamma", "lam", "clip",
@@ -189,11 +191,11 @@ def cmd_ppo(args):
                                          "tasks", "arch", "seed", "train_seeds", "replay_every", "action_repeat",
                                          "curriculum_floor", "staged", "start_stage", "critic_warmup")}
     cfg["staged"] = bool(cfg["staged"])
-    cfg.update(total_steps=args.total_steps, max_episodes=args.max_episodes,
+    cfg.update(dig_pulses=getattr(args, "dig_pulses", 6), total_steps=args.total_steps, max_episodes=args.max_episodes,
                pov_size=args.pov_size or 64, env_kind=args.env)
     if args.task_weights:
         cfg["task_weights"] = json.loads(args.task_weights)
-    vec = _vec(args, expert=args.bc_coef > 0)
+    vec = _vec(args, expert=max(args.bc_coef, args.bc_min) > 0)
     try:
         train_ppo(vec, cfg, args.run, init=init, device=device, log_fn=log)
     finally:
@@ -319,6 +321,7 @@ def main(argv=None):
                 "curriculum_floor"):
         p.add_argument("--" + key.replace("_", "-"), type=float, default=DEFAULTS[key])
     p.add_argument("--arch", default=DEFAULTS["arch"], choices=("cnn", "mlp"))
+    p.add_argument("--bc-coef-min", dest="bc_min", type=float, default=argparse.SUPPRESS, help="联合更新的在线模仿系数下限（--bc-min 的别名）")
     p.add_argument("--staged", type=int, default=1, help="1=按阶段解锁的课程，0=所有任务一起自适应采样")
     p.add_argument("--start-stage", type=int, default=0)
     p.add_argument("--total-steps", type=int, default=DEFAULTS["total_steps"], help="策略决策步上限")

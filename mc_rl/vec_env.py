@@ -39,7 +39,7 @@ def _worker(remote, index, spec):
     )
     expert = Expert(seed=1000 + index) if spec.get("expert", True) else None
     env = TaskEnv(factory, action_repeat=spec.get("action_repeat", 8),
-                  record=False, expert=expert, record_every=spec.get("record_every", 2),
+                  record=False, expert=expert, dig_pulses=spec.get("dig_pulses", 6), record_every=spec.get("record_every", 2),
                   pov_size=pov_size)
     record_next = False
     current = None

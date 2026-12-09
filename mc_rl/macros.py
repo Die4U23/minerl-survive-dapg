@@ -77,7 +77,7 @@ def _face_table(state, repeat, key="table_offset"):
     return {"camera": _cam(_aim_pitch(state["pitch"], pitch, 120.0), dyaw, repeat)}
 
 
-def _center_before_dig(state, repeat):
+def _center_before_dig(state, repeat, precise=False):
     """脚底跨在两块地面上时，挖掉其中一块仍不会落下。先慢移离开方块边缘。"""
     import math
 
@@ -90,6 +90,16 @@ def _center_before_dig(state, repeat):
             delta -= math.copysign(1.0, delta)
         offsets.append(delta)
     dx, dz = offsets
+    if precise and (dx or dz):
+        # One crouched pulse moves about half a block. Choose a direction whose
+        # endpoint fits the player's footprint inside the current block.
+        x, z = state.get("x", 0.5) % 1.0, state.get("z", 0.5) % 1.0
+        angles = [i * math.pi / 8 for i in range(16)]
+        def clearance(angle):
+            end_x, end_z = x + 0.5 * math.cos(angle), z + 0.5 * math.sin(angle)
+            return min(end_x, 1-end_x, end_z, 1-end_z)
+        angle = max(angles, key=clearance)
+        dx, dz = math.cos(angle), math.sin(angle)
     if dx == 0 and dz == 0:
         return []
     yaw = math.degrees(math.atan2(-dx, dz))
@@ -97,7 +107,7 @@ def _center_before_dig(state, repeat):
     return [{"sneak": 1, "camera": _cam(0.0, turn, repeat)}, {"sneak": 1, "forward": 1}]
 
 
-def expand(name, state, repeat):
+def expand(name, state, repeat, dig_pulses=6):
     """宏动作 -> 底层动作覆盖列表。每个元素会合进 no_op 再发给环境。"""
     pitch = state["pitch"]
     if name == "noop":
@@ -161,7 +171,7 @@ def expand(name, state, repeat):
     if name == "dig_down":
         # 90 度时射线常打不中脚下，85 度稳定命中。
         first = {"attack": 1, "camera": _cam(_aim_pitch(pitch, 85.0, 120.0), 0.0, repeat)}
-        return _center_before_dig(state, repeat) + [first] + [{"attack": 1}] * 5
+        return _center_before_dig(state, repeat, precise=dig_pulses == 1) + [first] + [{"attack": 1}] * (dig_pulses - 1)
     if name == "seal_above":
         # 抬头 70 度对着竖井井壁放泥土；每次再转 90 度，换一面井壁，失败几次也总能封上。
         return [

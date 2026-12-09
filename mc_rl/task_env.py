@@ -26,9 +26,10 @@ def merge_action(no_op, override):
 
 class TaskEnv:
     def __init__(self, base_factory, action_repeat=8, record=False, record_every=1,
-                 expert=None, pov_size=64):
+                 expert=None, pov_size=64, dig_pulses=6):
         """base_factory(seed) -> 环境。环境若有 set_seed(seed) 就复用，否则重建。"""
         self.base_factory = base_factory
+        self.dig_pulses = dig_pulses
         self.action_repeat = int(action_repeat)
         self.record = record
         self.record_every = max(1, int(record_every))
@@ -115,7 +116,7 @@ class TaskEnv:
         executed = 0
         placed = set()
         before_step = prev
-        for override in expand(macro, prev, self.action_repeat):
+        for override in expand(macro, prev, self.action_repeat, self.dig_pulses):
             raw, _r, done, info = self.base.step(merge_action(self.no_op, override))
             executed += 1
             after_step = snapshot(raw, self.mem)

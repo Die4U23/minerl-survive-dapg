@@ -5,12 +5,12 @@
 """
 
 import math
-from collections import defaultdict
+from collections import defaultdict, deque
 
 import numpy as np
 
 from mc_rl.features import MEAT_ITEMS
-from mc_rl.privileged import ANIMALS, MEAT_DROPS
+from mc_rl.privileged import ANIMALS, GRID_MIN, GRID_SHAPE, HOSTILES, MEAT_DROPS, grid_index
 
 EYE = 1.62
 REACH = 4.0
@@ -30,7 +30,7 @@ def target_angles(dx, dy, dz):
 
 
 class Expert:
-    def __init__(self, seed=0, eat_below=15, shelter_tick=10800, hunt_until=9000, safe_shelter_tick=2400):
+    def __init__(self, seed=0, eat_below=15, shelter_tick=9800, hunt_until=9800, safe_shelter_tick=2400):
         self.rng = np.random.default_rng(seed)
         self.safe_shelter_tick = safe_shelter_tick
         self.eat_below = eat_below
@@ -57,7 +57,6 @@ class Expert:
         self.shaft_anchor = None
         self.committed = False
         self.sheltering = False
-        self.mine_attempts = 0
         self.ground_search = 0
 
     # ------------------------------------------------------------ 基础动作
@@ -121,6 +120,8 @@ class Expert:
 
     def go_home(self, state, mem):
         """在水里或掉到出生点以下太深：朝出生点方向边跳边走（跳可以游泳、爬坡）。"""
+        if state["stuck"] >= 4:
+            return self._go(state)
         if mem is None or mem.spawn is None:
             return "forward_jump"
         dx, dz = mem.spawn[0] - state["x"], mem.spawn[2] - state["z"]
@@ -239,6 +240,47 @@ class Expert:
             out.append((x + GRID_MIN[0] + 0.5 + off[0], y + GRID_MIN[1] + 0.5 + off[1], z + GRID_MIN[2] + 0.5 + off[2]))
         return out
 
+    def exposed_coal(self, state, priv):
+        """Only aim for ore with an unobstructed line from the eyes to its centre."""
+        points = self._blocks(priv, ("coal_ore",))
+        if not points:
+            return None
+        grid = np.asarray(priv["grid"]).reshape(GRID_SHAPE[1], GRID_SHAPE[2], GRID_SHAPE[0])
+        origin = np.array([0.0, EYE, 0.0])
+        offset = np.asarray(priv.get("grid_offset", (0., 0., 0.))) + GRID_MIN
+        for point in sorted(points, key=lambda p: math.dist(origin, p)):
+            direction = np.asarray(point) - origin
+            length = np.linalg.norm(direction)
+            target = np.floor(np.asarray(point) - offset).astype(int)
+            samples = origin + np.linspace(0, 1, max(2, math.ceil(length * 5)))[:, None] * direction
+            cells = np.floor(samples - offset).astype(int)
+            cells = cells[np.any(cells != target, axis=1)]
+            if len(cells) and np.all(grid[cells[:, 1], cells[:, 2], cells[:, 0]] == 1):
+                return point
+        return None
+
+    def mine_coal(self, state, priv):
+        ray = (priv or {}).get("ray") or {}
+        aimed = ray.get("type") == "coal_ore" and ray.get("distance", math.inf) <= REACH
+        target = None if aimed else self.exposed_coal(state, priv)
+        if not aimed and target is None:
+            return None
+        if state["hand"] != "wooden_pickaxe":
+            return "equip_pickaxe"
+        if aimed:
+            return "chop"
+        yaw, pitch, _ = target_angles(*target)
+        turn = self._turn_towards(state, yaw)
+        if turn:
+            return turn
+        if math.dist((0., EYE, 0.), target) <= REACH + 0.4:
+            look = self._pitch_towards(state, pitch, tolerance=8.)
+            if look:
+                return look
+        if self._hazard_ahead(state, priv):
+            return None
+        return self._go(state, priv)
+
     def get_sword(self, state, priv, tracker):
         """打猎前先做木剑：徒手一下只掉 1 点血，被打的动物还会被击退、逃跑；木剑约 4 点，3 下就够。"""
         if state["wooden_sword"] >= 1:
@@ -323,6 +365,68 @@ class Expert:
             return None
         return int(grid[grid_index(0, -1, 0)])
 
+    def leave_water(self, state, priv, preparing_shaft):
+        grid = (priv or {}).get("grid")
+        if grid is None or np.size(grid) != math.prod(GRID_SHAPE):
+            return self.go_home(state, self.mem) if state["air"] < 290 else None
+        # Malmo stores x fastest, followed by z and y.
+        blocks = np.asarray(grid).reshape(GRID_SHAPE[1], GRID_SHAPE[2], GRID_SHAPE[0])
+        y, z, x = -GRID_MIN[1], -GRID_MIN[2], -GRID_MIN[0]
+        wet = np.isin(blocks[y-1:y+2, z, x], (7, 8)).any()
+        flooded_wall = preparing_shaft and np.isin(blocks[:y+2, z-1:z+2, x-1:x+2], (7, 8)).any()
+        if not wet and not flooded_wall and state["air"] >= 290:
+            return None
+        self.shaft_anchor = None
+        self.committed = False
+        # A dry column on top of a cliff is not a landing. Search for a shore
+        # via cardinal neighbours with headroom and at most one block to climb.
+        if wet:
+            # Route at the water surface: bobbing by one voxel must not switch
+            # the chosen bank between two opposite directions on every stroke.
+            surface = y - 1
+            while surface + 1 < blocks.shape[0] and blocks[surface+1,z,x] == 7:
+                surface += 1
+            if surface + 2 < blocks.shape[0] and blocks[surface,z,x] == 7:
+                y = surface + 1
+            elif blocks[y+1,z,x] == 7:
+                return "forward_jump"
+        clear = (blocks == 1) | (blocks == 7)
+        stand = np.zeros_like(clear)
+        stand[1:-1] = clear[1:-1] & clear[2:] & ~np.isin(blocks[:-2], (1, 8))
+        start = (y, z, x)
+        queue = deque([start])
+        first = {start: None}
+        best = None
+        while queue:
+            cy, cz, cx = queue.popleft()
+            if (cy, cz, cx) != start:
+                floor = blocks[cy-1,cz,cx]
+                if floor in (4, 5, 6, 9) and blocks[cy,cz,cx] == 1:
+                    neighbourhood = blocks[max(0,cy-3):cy+2,cz-1:cz+2,cx-1:cx+2]
+                    if not preparing_shaft or not np.isin(neighbourhood, (7, 8)).any():
+                        best = first[cy,cz,cx]
+                        break
+                if best is None or cz in (1,blocks.shape[1]-2) or cx in (1,blocks.shape[2]-2):
+                    best = first[cy,cz,cx]
+            for nz, nx in ((cz-1,cx), (cz,cx+1), (cz+1,cx), (cz,cx-1)):
+                if not (0 < nz < blocks.shape[1]-1 and 0 < nx < blocks.shape[2]-1):
+                    continue
+                for ny in (cy, cy+1, cy-1):
+                    if not (0 < ny < blocks.shape[0]-1 and stand[ny,nz,nx]):
+                        continue
+                    if blocks[ny+1,nz,nx] == 7 or (ny>cy and not clear[cy+2,cz,cx]):
+                        continue
+                    node = (ny,nz,nx)
+                    if node not in first:
+                        first[node] = first[cy,cz,cx] or (nz,nx)
+                        queue.append(node)
+                    break
+        if best is not None:
+            nz, nx = best
+            yaw, _, _ = target_angles(nx-x+0.5-state["x"]%1, 0, nz-z+0.5-state["z"]%1)
+            return self._turn_towards(state, yaw) or "forward_jump"
+        return self.go_home(state, self.mem)
+
     def shelter(self, state, tracker, priv=None):
         """原地挖 3 格竖井并封顶。脚下是沙子、石头、水时先走到泥土地上（徒手挖不出能封顶的方块）。"""
         depth = self.shaft_depth(state)
@@ -338,19 +442,20 @@ class Expert:
             self.shaft_anchor = (state["x"], state["y"], state["z"])
             self.seal_tries = 0
             return "dig_down"
-        if depth >= 2:
+        if depth >= 3:
             self.committed = True
-        if state["sky"] < 0.5 and depth >= 2 and state["sealed"] >= 1:
+        grid = (priv or {}).get("grid")
+        roof = grid is None or any(grid[grid_index(0, h, 0)] in (4, 5) for h in (2, 3))
+        if state["sky"] < 0.5 and depth >= 3 and state["sealed"] >= 1 and roof:
             if state["food"] < self.eat_below and state["meat"] >= 1:
                 return self.eat(state)
             return "sneak"
-        stone_blocked = self._ground(priv) == 5 and state["wooden_pickaxe"] < 1
-        if (depth < 3 and not (depth >= 2 and stone_blocked)) or seal_blocks < 1:
+        if depth < 3 or seal_blocks < 1:
             return "dig_down"
+        if state["torch"] and not tracker.events.get("torch_placed") and self.seal_tries == 0:
+            self.seal_tries += 1
+            return "place_torch"
         self.seal_tries += 1
-        if self.seal_tries > 8:
-            self.seal_tries = 0
-            return "dig_down"
         return "seal_above"
 
     # ------------------------------------------------------------ 扩展任务的技能
@@ -461,7 +566,7 @@ class Expert:
     def act(self, state, priv, mem, tracker):
         name = self.task.name
         self.mem = mem
-        if state["air"] < 290 and name != "shelter":
+        if state["air"] < 290 and name not in ("shelter", "survive_day", "nightfall"):
             return self.go_home(state, mem)
         hungry = state["food"] < self.eat_below and state["meat"] >= 1
         if name == "explore":
@@ -491,7 +596,7 @@ class Expert:
                 return self.sprint_jump(state, priv)  # 满饥饿值吃不下：疾跑跳跃消耗饥饿值
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "shelter":
-            return self.shelter(state, tracker, priv)
+            return self.leave_water(state, priv, True) or self.shelter(state, tracker, priv)
         if name == "homing":
             return self.homing(state, priv, tracker)
         if name == "combat":
@@ -510,11 +615,21 @@ class Expert:
                 return "place_torch"
             if state["hand"] != "wooden_pickaxe":
                 return "equip_pickaxe"
-            if self._blocks(priv, ("coal_ore",)):
-                return self.chop_toward(state, priv, kinds=("coal_ore",))
-            return "dig_down"
-        # nightfall / survive_day
-        return self.survival_strategy(state, priv, mem, tracker, hungry)
+            if state["damage_recent"] >= 0.5:
+                return self.go_home(state, mem)
+            return self.leave_water(state, priv, True) or self.mine_coal(state, priv) or "dig_down"
+        # Intercept a step from dry land into open water before the crossing.
+        macro = self.survival_strategy(state, priv, mem, tracker, hungry)
+        if macro in ("forward", "forward_jump", "sprint_jump") and priv and priv.get("grid") is not None:
+            grid = priv["grid"]
+            if all(grid[grid_index(0,h,0)] not in (7, 8) for h in (-1,0,1)):
+                angle = math.radians(state["yaw"])
+                for distance in (1., 2.):
+                    dx = math.floor(state["x"] % 1 - distance*math.sin(angle))
+                    dz = math.floor(state["z"] % 1 + distance*math.cos(angle))
+                    if any(grid[grid_index(dx,h,dz)] in (7, 8) for h in (-1,0)):
+                        return "turn_right_big"
+        return macro
 
     def survival_strategy(self, state, priv, mem, tracker, hungry):
         """nightfall / survive_day 两个任务里老师怎么安排这一天，返回宏动作名。
@@ -523,50 +638,53 @@ class Expert:
         有用的量：mem.ticks（当前刻）、state["dist"]（离出生点）、priv["nearest_log"/"nearest_animal"]、
         tracker.collected / tracker.events、self.committed（已经挖下去了）。
         """
-        # TODO(学生) 5：封顶后保持庇护，受伤或近身威胁时提前切入。
+        # TODO(学生) 5：白天短暂脱险，黄昏才转入陆地庇护。
         sealed = state["sealed"] >= 1 and state["sky"] < 0.5
         hostile = (priv or {}).get("nearest_hostile")
         threatened = state["damage_recent"] >= 2 or (hostile is not None and hostile < 5)
-        if self.in_danger(state):
+        shelter_phase = mem.ticks >= self.shelter_tick
+        escape = self.leave_water(state, priv, shelter_phase and not sealed)
+        if escape:
+            return escape
+        safe_to_dig = shelter_phase and state["air"] >= 290 and state["life"] > 0 and state["damage_recent"] < 2
+        if self.in_danger(state) and not safe_to_dig:
             return self.go_home(state, mem)
-        if threatened and not sealed:
-            self.sheltering = True
-            return self.shelter(state, tracker, priv)
+        if threatened and not shelter_phase:
+            foes = [e for e in (priv or {}).get("entities", ()) if e["name"] in HOSTILES]
+            if foes:
+                foe = min(foes, key=lambda e: e["dx"]**2 + e["dz"]**2)
+                return self._turn_towards(state, math.degrees(math.atan2(foe["dx"], -foe["dz"]))) or "sprint_jump"
+            return self.go_home(state, mem)
 
-        # 吃完一份肉后主手可能变空；用可见的主手与库存决定是否续餐。
-        continuing_meal = (state["meat"] > 0 and state["food"] < 19
-                           and (state["hand"] in MEAT_ITEMS or state["hand"] == "air"))
-        if hungry or continuing_meal:
+        if state["food"] < 20 and state["meat"] >= 1:
             return self.eat(state)
-
-        if mem.ticks >= self.shelter_tick or self.committed:
-            self.sheltering = True
-        if self.sheltering:
-            if state["torch"] and not tracker.events.get("torch_placed") and sealed:
-                return "place_torch"
-            if state["coal"] and state["stick"] and not tracker.events.get("torch_placed") and not state["torch"]:
-                return "craft_torch"
-            # 入夜前，拓宽正在开挖的庇护所顺便取矿；到深度/时间上限即封顶。
-            depth = self.shaft_depth(state)
-            if (not sealed and depth is not None and 2 <= depth < 6
-                    and state["hand"] == "wooden_pickaxe" and state["stick"]
-                    and not state["coal"] and not state["torch"]
-                    and mem.ticks < NIGHT_START - 800 and self.mine_attempts < 6):
-                self.mine_attempts += 1
-                return "dig_down"
+        if state["coal"] and state["stick"] and not state["torch"] and not tracker.events.get("torch_placed"):
+            return "craft_torch"
+        if shelter_phase:
+            if not sealed and state["damage_recent"] >= 0.5:
+                return self.go_home(state, mem)
             return self.shelter(state, tracker, priv)
 
         if not state["wooden_sword"] or not state["wooden_pickaxe"]:
-            if tracker.collected["log"] < 3:
+            placed = bool(tracker.events.get("table_placed"))
+            if not (placed or state["crafting_table"]) and state["log"] * 4 + state["planks"] < 16 and not state["stick"]:
                 return self.chop_toward(state, priv)
-            step = self.craft_chain(state, want_tools=True, tracker=tracker)
-            return step or self.chop_toward(state, priv)
+            if state["log"] and not placed:
+                return "craft_planks"
+            if state["table_near"]:
+                if not state["wooden_pickaxe"] and state["planks"] >= 3 and state["stick"] >= 2:
+                    return "craft_pickaxe"
+                if not state["wooden_sword"] and state["planks"] >= 2 and state["stick"]:
+                    return "craft_sword"
+            elif placed and state["table_offset"] is not None and state["planks"] >= 3 and state["stick"]:
+                yaw, _, _ = target_angles(*state["table_offset"])
+                return self._turn_towards(state, yaw) or self._go(state, priv)
+            return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
+
+        if not state["torch"]:
+            mine = self.mine_coal(state, priv)
+            if mine:
+                return mine
         if state["meat"] < 3 and mem.ticks < self.hunt_until:
             return self.hunt(state, priv)
-        if state["coal"] and state["stick"] and not state["torch"]:
-            return "craft_torch"
-        if not state["torch"] and self._blocks(priv, ("coal_ore",)):
-            if state["hand"] != "wooden_pickaxe":
-                return "equip_pickaxe"
-            return self.chop_toward(state, priv, kinds=("coal_ore",))
         return self.wander(state, priv)

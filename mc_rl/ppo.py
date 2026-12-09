@@ -320,7 +320,7 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     total_ticks = 0
     decision_steps = 0
     update = 0
-    bc_coef = cfg["bc_coef"]
+    bc_coef = max(cfg["bc_min"], cfg["bc_coef"])
     recent = defaultdict(lambda: deque(maxlen=50))
     best_score = -1.0
     start = time.time()

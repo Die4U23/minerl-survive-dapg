@@ -26,9 +26,10 @@ class MacroAgent:
       （合成/装备/放置只在第一刻发），所以 action_repeat=1 和 8 下行为一致。
     """
 
-    def __init__(self, task="survive_day", action_repeat=TRAIN_REPEAT, pov_size=64):
+    def __init__(self, task="survive_day", action_repeat=TRAIN_REPEAT, pov_size=64, dig_pulses=6):
         self.task_index = TASK_INDEX[task]
         self.action_repeat = action_repeat
+        self.dig_pulses = dig_pulses
         # 评测脚本读这个属性决定给多大的画面；老提交没有时用默认 64。
         self.pov_size = pov_size
         self._env = None
@@ -95,7 +96,7 @@ class MacroAgent:
         self.macros.append(name)
         self.pending = name
         self.prev_state = state
-        steps = expand(name, state, TRAIN_REPEAT)
+        steps = expand(name, state, TRAIN_REPEAT, self.dig_pulses)
         self.mem.ticks += TRAIN_REPEAT * len(steps)
         self.mem.decisions += 1
         actions = self._emit(steps, repeat)
@@ -105,16 +106,19 @@ class MacroAgent:
 
 class PolicyAgent(MacroAgent):
     def __init__(self, model, task="survive_day", device="cpu", deterministic=False, seed=0,
-                 pov_size=64, water_guard=False, temperature=1.0):
+                 pov_size=64, water_guard=False, temperature=1.0, dig_pulses=6, conf_threshold=None):
         if temperature <= 0 or not np.isfinite(temperature):
             raise ValueError("temperature must be finite and positive")
         self.model = model.to(device).eval()
         self.device = device
         self.deterministic = deterministic
+        if conf_threshold is not None and not 0 < conf_threshold <= 1:
+            raise ValueError("conf_threshold must be in (0, 1]")
+        self.conf_threshold = conf_threshold
         self.temperature = temperature
         self.water_guard = water_guard
         self.seed = seed
-        super().__init__(task, pov_size=pov_size)
+        super().__init__(task, pov_size=pov_size, dig_pulses=dig_pulses)
 
     def reset(self):
         super().reset()
@@ -136,7 +140,8 @@ class PolicyAgent(MacroAgent):
         }
         with torch.no_grad():
             logits, _ = self.model(to_tensors(batch, self.device))
-            if self.deterministic:
+            if self.deterministic or (self.conf_threshold is not None and
+                                      logits[0].double().softmax(-1).max().item() >= self.conf_threshold):
                 return MACROS[int(logits[0].argmax())]
             probs = (logits[0].double() / self.temperature).softmax(-1).cpu().numpy()
             return MACROS[self.rng.choice(len(probs), p=probs)]
