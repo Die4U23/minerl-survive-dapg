@@ -58,6 +58,8 @@ class Expert:
         self.committed = False
         self.sheltering = False
         self.ground_search = 0
+        self.swim_edge = None
+        self.blocked_swim_edges = {}
 
     # ------------------------------------------------------------ 基础动作
     def _turn_towards(self, state, yaw_target):
@@ -287,7 +289,7 @@ class Expert:
             return None
         if tracker.collected["log"] < 3 and state["planks"] < 6:
             return self.chop_toward(state, priv)
-        return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
+        return self.craft_chain(state, want_tools=True, tracker=tracker, sword_first=True) or self.chop_toward(state, priv)
 
     def hunt(self, state, priv):
         if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
@@ -394,6 +396,13 @@ class Expert:
         stand = np.zeros_like(clear)
         stand[1:-1] = clear[1:-1] & clear[2:] & ~np.isin(blocks[:-2], (1, 8))
         start = (y, z, x)
+        position = (math.floor(state["x"]), math.floor(state["z"]))
+        now = self.mem.ticks
+        if wet and self.swim_edge and self.mem.last_macro == "forward_jump":
+            origin, step_z, step_x, started = self.swim_edge
+            if position == origin and now - started >= 64 and state["stuck"] >= 4:
+                self.blocked_swim_edges[(origin, step_z, step_x)] = now + 320
+                self.swim_edge = None
         queue = deque([start])
         first = {start: None}
         best = None
@@ -411,6 +420,8 @@ class Expert:
             for nz, nx in ((cz-1,cx), (cz,cx+1), (cz+1,cx), (cz,cx-1)):
                 if not (0 < nz < blocks.shape[1]-1 and 0 < nx < blocks.shape[2]-1):
                     continue
+                if wet and (cy,cz,cx) == start and self.blocked_swim_edges.get((position,nz-z,nx-x), -1) > now:
+                    continue
                 for ny in (cy, cy+1, cy-1):
                     if not (0 < ny < blocks.shape[0]-1 and stand[ny,nz,nx]):
                         continue
@@ -423,6 +434,10 @@ class Expert:
                     break
         if best is not None:
             nz, nx = best
+            if wet:
+                edge = (position, nz-z, nx-x)
+                if self.swim_edge is None or self.swim_edge[:3] != edge:
+                    self.swim_edge = (*edge, now)
             yaw, _, _ = target_angles(nx-x+0.5-state["x"]%1, 0, nz-z+0.5-state["z"]%1)
             return self._turn_towards(state, yaw) or "forward_jump"
         return self.go_home(state, self.mem)
@@ -435,6 +450,14 @@ class Expert:
             return "equip_pickaxe"
         if depth is None:
             ground = self._ground(priv)
+            grid = (priv or {}).get("grid")
+            if grid is not None:
+                # At a cliff or in a canopy a roof alone leaves an open side.
+                offsets = ((0,0), (1,0), (-1,0), (0,1), (0,-1))
+                enclosed = all(grid[grid_index(x,h,z)] in (4,5,6,9)
+                               for x,z in offsets for h in (-2,-3))
+                if not enclosed:
+                    return self.surface_travel(state, priv, state["yaw"])
             diggable = ground == 4 or (ground == 5 and state["wooden_pickaxe"] >= 1)
             if ground is not None and not diggable and seal_blocks < 2 and self.ground_search < 200:
                 self.ground_search += 1
@@ -459,21 +482,43 @@ class Expert:
         return "seal_above"
 
     # ------------------------------------------------------------ 扩展任务的技能
+    def surface_travel(self, state, priv, yaw):
+        """Choose a locally walkable surface heading before moving or sprinting."""
+        grid = (priv or {}).get("grid")
+        if grid is None:
+            return self._turn_towards(state, yaw) or self._go(state, priv)
+        wet = self.leave_water(state, priv, False)
+        if wet:
+            return wet
+        best_yaw, best_length = yaw, 0
+        for delta in (0, 45, -45, 90, -90, 135, -135, 180):
+            angle = math.radians(yaw + delta)
+            height = length = 0
+            for step in (1, 2, 3):
+                x = math.floor(state["x"] % 1 - step * math.sin(angle))
+                z = math.floor(state["z"] % 1 + step * math.cos(angle))
+                floors = [h for h in (height, height + 1, height - 1) if -2 <= h <= 3
+                          and grid[grid_index(x,h-1,z)] in (2,3,4,5,6,9)
+                          and all(grid[grid_index(x,h+i,z)] == 1 for i in (0,1))]
+                if not floors:
+                    break
+                height = floors[0]
+                length = step
+            if length > best_length:
+                best_yaw, best_length = yaw + delta, length
+            if length == 3:
+                break
+        if not best_length:
+            return self._go(state, priv)
+        turn = self._turn_towards(state, best_yaw)
+        return turn or ("look_level" if abs(state["pitch"]) > 25 else "sprint_jump")
+
     def homing(self, state, priv, tracker):
         """先背对出生点走出 24 格，再按“出生点方位”走回去。"""
         home_yaw = state["yaw"] + state.get("home_rel", 0.0)
-        if tracker.max_dist < 25:
-            if state["dist"] > 3:
-                turn = self._turn_towards(state, home_yaw + 180.0)
-                if turn:
-                    return turn
-            return self.wander(state, priv) if state["dist"] <= 3 else self._go(state, priv)
-        turn = self._turn_towards(state, home_yaw)
-        if turn:
-            return turn
-        if abs(state["pitch"]) > 20:
-            return "look_level"
-        return self._go(state, priv)
+        outward = "out24" not in tracker.done
+        target = (home_yaw + 180 if state["dist"] > 2 else state["yaw"]) if outward else home_yaw
+        return self.surface_travel(state, priv, target)
 
     def fight(self, state, priv):
         """夜里对付怪物：躲开苦力怕，其余靠近后挥剑。"""
@@ -488,25 +533,23 @@ class Expert:
             return "attack"
         targets = [e for e in entities if e["name"] in ("Zombie", "Skeleton", "Spider")]
         if not targets:
-            return "sneak"
+            return self.surface_travel(state, priv, state["yaw"])
         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 1.0, target["dz"])
         turn = self._turn_towards(state, yaw)
         if turn:
             return turn
-        if horiz > 2.5:
-            return self._go(state, priv)
+        if horiz > 2.5 or (ray and ray["hit"] == "block" and ray["distance"] < horiz):
+            return self.surface_travel(state, priv, yaw)
         return self._pitch_towards(state, pitch, tolerance=15) or "attack"
 
     def combat(self, state, priv, mem, tracker):
+        if self.committed or state["life"] < 8:
+            return self.leave_water(state, priv, True) or self.shelter(state, tracker, priv)
         if state["wooden_sword"] < 1:
-            if tracker.collected["log"] < 3:
-                return self.chop_toward(state, priv)
-            return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
+            return self.get_sword(state, priv, tracker)
         if state["hand"] != "wooden_sword":
             return "equip_sword"
-        if self.committed or state["life"] < 8:
-            return self.shelter(state, tracker, priv)
         if mem.ticks < NIGHT_START - 500:
             if state["dist"] > 12:
                 return self.go_home(state, mem)
@@ -515,7 +558,7 @@ class Expert:
 
     def cook(self, state, priv, tracker):
         """木头 -> 木镐 -> 生肉 -> 8 块圆石 -> 工作台旁合成熔炉 -> 放下 -> 烤肉。木板留一块当燃料。"""
-        if state["wooden_pickaxe"] < 1:
+        if state["wooden_pickaxe"] < 1 and tracker.collected["cobblestone"] < 8:
             if tracker.collected["log"] < 4:
                 return self.chop_toward(state, priv)
             return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
@@ -536,6 +579,8 @@ class Expert:
                 return "dig_down"  # 石头都在脚下：带着木镐往下挖，挖到石层后井壁就是可达的石头
             if state["table_near"] < 0.5:
                 if state["crafting_table"] >= 1:
+                    if self.mem.last_macro == "place_table":
+                        return "turn_right_big"
                     return "place_table"
                 if state["planks"] >= 5:
                     return "craft_table"
@@ -570,7 +615,8 @@ class Expert:
             return self.go_home(state, mem)
         hungry = state["food"] < self.eat_below and state["meat"] >= 1
         if name == "explore":
-            return self.wander(state, priv)
+            yaw = state["yaw"] + state["home_rel"] + 180 if state["dist"] > 2 else state["yaw"]
+            return self.surface_travel(state, priv, yaw)
         if name == "wood":
             return self.chop_toward(state, priv)
         if name == "craft":
@@ -590,10 +636,10 @@ class Expert:
         if name == "hunt":
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "eat":
-            if state["meat"] >= 1 and state["food"] < 20:
-                return self.eat(state)
             if state["meat"] >= 1:
-                return self.sprint_jump(state, priv)  # 满饥饿值吃不下：疾跑跳跃消耗饥饿值
+                if state["hand"] not in MEAT_ITEMS or state["food"] < 20:
+                    return self.eat(state)
+                return self.surface_travel(state, priv, state["yaw"])
             return self.get_sword(state, priv, tracker) or self.hunt(state, priv)
         if name == "shelter":
             return self.leave_water(state, priv, True) or self.shelter(state, tracker, priv)
@@ -612,6 +658,9 @@ class Expert:
             if state["coal"] >= 1 and state["stick"] >= 1 and state["torch"] < 1:
                 return "craft_torch"
             if state["torch"] >= 1:
+                # A failed placement leaves the torch in inventory. Try a different wall.
+                if mem.last_macro == "place_torch":
+                    return "turn_right_big"
                 return "place_torch"
             if state["hand"] != "wooden_pickaxe":
                 return "equip_pickaxe"
