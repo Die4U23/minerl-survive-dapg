@@ -136,6 +136,9 @@ def load_checkpoint(path, device="cpu", upgrade=False):
         if any(n.endswith("/constants.pkl") for n in names) or not any(n.endswith("/data.pkl") for n in names):
             raise ValueError("Expected a state-dict checkpoint, not a TorchScript archive")
     data = torch.load(path, map_location=device, weights_only=True)
+    if data.get("format") == "task_gated_v1" or "head.cols" in data["state_dict"]:
+        from mc_rl.agents import _load_special
+        return _load_special(data, device)
     config = dict(data["config"])
     model = ActorCritic(**config).to(device)
     model.load_state_dict(data["state_dict"])

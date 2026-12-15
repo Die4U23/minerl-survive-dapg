@@ -12,6 +12,17 @@ docs/
 .tools/
 .runtime/
 .cache/
+# Model files, archives and experiment outputs at any depth
+*.pt
+*.pth
+*.zip
+*.whl
+*.log
+*.npz
+*.jsonl
+preview/
+evidence/
+backup-*/
 runs/
 logs/
 weights/
