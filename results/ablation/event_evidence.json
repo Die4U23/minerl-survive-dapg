@@ -1,0 +1,1331 @@
+{
+ "server_deaths": [
+  {
+   "group": "official",
+   "seed": 401,
+   "ticks": 9596,
+   "death": "other",
+   "server": [
+    "[22:28:57] [Server thread/INFO]: MineRLAgent0 was blown up by Creeper"
+   ]
+  }
+ ],
+ "official_changes": {
+  "211": [
+   [
+    904,
+    "chop",
+    {
+     "hand": [
+      "air",
+      "other"
+     ]
+    }
+   ],
+   [
+    905,
+    "chop",
+    {
+     "log": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    1816,
+    "forward_jump",
+    {
+     "log": [
+      1.0,
+      2.0
+     ]
+    }
+   ],
+   [
+    2198,
+    "chop",
+    {
+     "log": [
+      2.0,
+      3.0
+     ]
+    }
+   ],
+   [
+    2219,
+    "craft_planks",
+    {
+     "log": [
+      3.0,
+      2.0
+     ],
+     "planks": [
+      0.0,
+      4.0
+     ]
+    }
+   ],
+   [
+    2227,
+    "craft_planks",
+    {
+     "log": [
+      2.0,
+      1.0
+     ],
+     "planks": [
+      4.0,
+      8.0
+     ]
+    }
+   ],
+   [
+    2235,
+    "craft_planks",
+    {
+     "log": [
+      1.0,
+      0.0
+     ],
+     "planks": [
+      8.0,
+      12.0
+     ],
+     "hand": [
+      "other",
+      "air"
+     ]
+    }
+   ],
+   [
+    2243,
+    "craft_stick",
+    {
+     "planks": [
+      12.0,
+      10.0
+     ],
+     "stick": [
+      0.0,
+      4.0
+     ],
+     "hand": [
+      "air",
+      "other"
+     ]
+    }
+   ],
+   [
+    2251,
+    "craft_table",
+    {
+     "planks": [
+      10.0,
+      6.0
+     ],
+     "crafting_table": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    2907,
+    "craft_table",
+    {
+     "planks": [
+      6.0,
+      2.0
+     ],
+     "crafting_table": [
+      1.0,
+      2.0
+     ]
+    }
+   ],
+   [
+    3027,
+    "chop",
+    {
+     "dirt": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    3047,
+    "look_level",
+    {
+     "dirt": [
+      1.0,
+      2.0
+     ]
+    }
+   ],
+   [
+    3147,
+    "chop",
+    {
+     "dirt": [
+      2.0,
+      3.0
+     ]
+    }
+   ],
+   [
+    3299,
+    "place_table",
+    {
+     "crafting_table": [
+      2.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    3315,
+    "craft_sword",
+    {
+     "planks": [
+      2.0,
+      0.0
+     ],
+     "stick": [
+      4.0,
+      3.0
+     ],
+     "wooden_sword": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    3323,
+    "equip_sword",
+    {
+     "hand": [
+      "other",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    3692,
+    "turn_right_big",
+    {
+     "dirt": [
+      3.0,
+      4.0
+     ]
+    }
+   ],
+   [
+    3723,
+    "chop",
+    {
+     "dirt": [
+      4.0,
+      5.0
+     ]
+    }
+   ],
+   [
+    3755,
+    "place_table",
+    {
+     "crafting_table": [
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   [
+    4099,
+    "chop",
+    {
+     "dirt": [
+      5.0,
+      6.0
+     ]
+    }
+   ],
+   [
+    4119,
+    "chop",
+    {
+     "dirt": [
+      6.0,
+      7.0
+     ]
+    }
+   ],
+   [
+    4299,
+    "chop",
+    {
+     "dirt": [
+      7.0,
+      8.0
+     ]
+    }
+   ],
+   [
+    4539,
+    "chop",
+    {
+     "dirt": [
+      8.0,
+      9.0
+     ]
+    }
+   ],
+   [
+    4635,
+    "chop",
+    {
+     "dirt": [
+      9.0,
+      10.0
+     ]
+    }
+   ],
+   [
+    4742,
+    "chop",
+    {
+     "dirt": [
+      10.0,
+      11.0
+     ]
+    }
+   ],
+   [
+    5002,
+    "look_level",
+    {
+     "dirt": [
+      11.0,
+      12.0
+     ]
+    }
+   ],
+   [
+    5451,
+    "chop",
+    {
+     "dirt": [
+      12.0,
+      13.0
+     ]
+    }
+   ],
+   [
+    5499,
+    "chop",
+    {
+     "dirt": [
+      13.0,
+      14.0
+     ]
+    }
+   ],
+   [
+    5670,
+    "chop",
+    {
+     "dirt": [
+      14.0,
+      15.0
+     ]
+    }
+   ],
+   [
+    5828,
+    "turn_right_big",
+    {
+     "dirt": [
+      15.0,
+      16.0
+     ]
+    }
+   ],
+   [
+    6755,
+    "chop",
+    {
+     "dirt": [
+      16.0,
+      17.0
+     ]
+    }
+   ],
+   [
+    6778,
+    "forward_jump",
+    {
+     "dirt": [
+      17.0,
+      18.0
+     ]
+    }
+   ],
+   [
+    7513,
+    "forward",
+    {
+     "dirt": [
+      18.0,
+      19.0
+     ]
+    }
+   ],
+   [
+    7693,
+    "forward_jump",
+    {
+     "dirt": [
+      19.0,
+      21.0
+     ]
+    }
+   ],
+   [
+    7694,
+    "forward_jump",
+    {
+     "dirt": [
+      21.0,
+      22.0
+     ]
+    }
+   ],
+   [
+    7923,
+    "chop",
+    {
+     "dirt": [
+      22.0,
+      23.0
+     ]
+    }
+   ],
+   [
+    7999,
+    "chop",
+    {
+     "dirt": [
+      23.0,
+      24.0
+     ]
+    }
+   ],
+   [
+    8019,
+    "look_level",
+    {
+     "dirt": [
+      24.0,
+      25.0
+     ]
+    }
+   ],
+   [
+    8187,
+    "chop",
+    {
+     "dirt": [
+      25.0,
+      26.0
+     ]
+    }
+   ],
+   [
+    8207,
+    "chop",
+    {
+     "dirt": [
+      26.0,
+      27.0
+     ]
+    }
+   ],
+   [
+    8974,
+    "turn_left_big",
+    {
+     "dirt": [
+      27.0,
+      29.0
+     ]
+    }
+   ],
+   [
+    9024,
+    "dig_down",
+    {
+     "hand": [
+      "wooden_sword",
+      "air"
+     ]
+    }
+   ],
+   [
+    9026,
+    "dig_down",
+    {
+     "wooden_sword": [
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   [
+    9036,
+    "look_level",
+    {
+     "dirt": [
+      29.0,
+      30.0
+     ]
+    }
+   ],
+   [
+    9892,
+    "dig_down",
+    {
+     "dirt": [
+      30.0,
+      31.0
+     ]
+    }
+   ],
+   [
+    10183,
+    "chop",
+    {
+     "dirt": [
+      31.0,
+      32.0
+     ]
+    }
+   ],
+   [
+    10203,
+    "turn_right_big",
+    {
+     "dirt": [
+      32.0,
+      33.0
+     ]
+    }
+   ],
+   [
+    10283,
+    "seal_above",
+    {
+     "dirt": [
+      33.0,
+      32.0
+     ]
+    }
+   ],
+   [
+    10619,
+    "seal_above",
+    {
+     "dirt": [
+      32.0,
+      31.0
+     ]
+    }
+   ],
+   [
+    10715,
+    "seal_above",
+    {
+     "dirt": [
+      31.0,
+      30.0
+     ]
+    }
+   ],
+   [
+    10875,
+    "seal_above",
+    {
+     "dirt": [
+      30.0,
+      29.0
+     ]
+    }
+   ],
+   [
+    11251,
+    "seal_above",
+    {
+     "dirt": [
+      29.0,
+      28.0
+     ]
+    }
+   ],
+   [
+    11283,
+    "seal_above",
+    {
+     "dirt": [
+      28.0,
+      27.0
+     ]
+    }
+   ],
+   [
+    11387,
+    "seal_above",
+    {
+     "dirt": [
+      27.0,
+      26.0
+     ]
+    }
+   ],
+   [
+    11603,
+    "seal_above",
+    {
+     "dirt": [
+      26.0,
+      25.0
+     ]
+    }
+   ],
+   [
+    11635,
+    "seal_above",
+    {
+     "dirt": [
+      25.0,
+      24.0
+     ]
+    }
+   ],
+   [
+    12107,
+    "seal_above",
+    {
+     "dirt": [
+      24.0,
+      23.0
+     ]
+    }
+   ]
+  ],
+  "307": [
+   [
+    2108,
+    "forward",
+    {
+     "hand": [
+      "air",
+      "other"
+     ]
+    }
+   ],
+   [
+    2109,
+    "forward",
+    {
+     "log": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    2419,
+    "turn_left_big",
+    {
+     "log": [
+      1.0,
+      2.0
+     ]
+    }
+   ],
+   [
+    2728,
+    "chop",
+    {
+     "log": [
+      2.0,
+      3.0
+     ]
+    }
+   ],
+   [
+    2747,
+    "craft_planks",
+    {
+     "log": [
+      3.0,
+      2.0
+     ],
+     "planks": [
+      0.0,
+      4.0
+     ]
+    }
+   ],
+   [
+    2755,
+    "craft_planks",
+    {
+     "log": [
+      2.0,
+      1.0
+     ],
+     "planks": [
+      4.0,
+      8.0
+     ]
+    }
+   ],
+   [
+    2763,
+    "craft_planks",
+    {
+     "log": [
+      1.0,
+      0.0
+     ],
+     "planks": [
+      8.0,
+      12.0
+     ],
+     "hand": [
+      "other",
+      "air"
+     ]
+    }
+   ],
+   [
+    2771,
+    "craft_stick",
+    {
+     "planks": [
+      12.0,
+      10.0
+     ],
+     "stick": [
+      0.0,
+      4.0
+     ],
+     "hand": [
+      "air",
+      "other"
+     ]
+    }
+   ],
+   [
+    2779,
+    "craft_table",
+    {
+     "planks": [
+      10.0,
+      6.0
+     ],
+     "crafting_table": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    2907,
+    "place_table",
+    {
+     "crafting_table": [
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   [
+    2923,
+    "craft_pickaxe",
+    {
+     "planks": [
+      6.0,
+      3.0
+     ],
+     "stick": [
+      4.0,
+      2.0
+     ],
+     "wooden_pickaxe": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    2939,
+    "craft_sword",
+    {
+     "planks": [
+      3.0,
+      1.0
+     ],
+     "stick": [
+      2.0,
+      1.0
+     ],
+     "wooden_sword": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    2947,
+    "equip_sword",
+    {
+     "hand": [
+      "other",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    3003,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    3035,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    3211,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    3227,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    4419,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    4443,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    4619,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    4635,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    4731,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    4779,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    5947,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    5987,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    6115,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    6203,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    6427,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    6443,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    6483,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    6499,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    6515,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    6531,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    6547,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    6563,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    7275,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    7323,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    7395,
+    "equip_pickaxe",
+    {
+     "hand": [
+      "wooden_sword",
+      "wooden_pickaxe"
+     ]
+    }
+   ],
+   [
+    7411,
+    "equip_sword",
+    {
+     "hand": [
+      "wooden_pickaxe",
+      "wooden_sword"
+     ]
+    }
+   ],
+   [
+    9198,
+    "chop",
+    {
+     "dirt": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   [
+    9337,
+    "dig_down",
+    {
+     "dirt": [
+      1.0,
+      2.0
+     ]
+    }
+   ],
+   [
+    10107,
+    "forward_jump",
+    {
+     "dirt": [
+      2.0,
+      3.0
+     ]
+    }
+   ],
+   [
+    10186,
+    "chop",
+    {
+     "dirt": [
+      3.0,
+      4.0
+     ]
+    }
+   ],
+   [
+    10293,
+    "turn_right_big",
+    {
+     "dirt": [
+      4.0,
+      5.0
+     ]
+    }
+   ],
+   [
+    10332,
+    "turn_left_big",
+    {
+     "dirt": [
+      5.0,
+      6.0
+     ]
+    }
+   ],
+   [
+    10862,
+    "dig_down",
+    {
+     "dirt": [
+      6.0,
+      7.0
+     ]
+    }
+   ],
+   [
+    12307,
+    "look_level",
+    {
+     "dirt": [
+      7.0,
+      8.0
+     ]
+    }
+   ],
+   [
+    12750,
+    "dig_down",
+    {
+     "dirt": [
+      8.0,
+      9.0
+     ]
+    }
+   ],
+   [
+    12770,
+    "chop",
+    {
+     "dirt": [
+      9.0,
+      10.0
+     ]
+    }
+   ],
+   [
+    12801,
+    "chop",
+    {
+     "dirt": [
+      10.0,
+      11.0
+     ]
+    }
+   ],
+   [
+    12821,
+    "dig_down",
+    {
+     "dirt": [
+      11.0,
+      12.0
+     ]
+    }
+   ],
+   [
+    12905,
+    "dig_down",
+    {
+     "dirt": [
+      12.0,
+      13.0
+     ]
+    }
+   ],
+   [
+    12925,
+    "dig_down",
+    {
+     "dirt": [
+      13.0,
+      14.0
+     ]
+    }
+   ],
+   [
+    12987,
+    "seal_above",
+    {
+     "dirt": [
+      14.0,
+      13.0
+     ]
+    }
+   ]
+  ]
+ },
+ "rerecord": [
+  {
+   "seed": "307",
+   "ticks": "23999",
+   "day": "1",
+   "death": "",
+   "logs": "3",
+   "log": "185",
+   "planks": "659",
+   "stick": "683",
+   "crafting_table": "691",
+   "placed": "707",
+   "wooden_pickaxe": "723",
+   "wooden_sword": "739",
+   "equip_wooden_pickaxe": "883",
+   "equip_wooden_sword": "747",
+   "shelter": "13539",
+   "food": "",
+   "meal": "",
+   "torch": "",
+   "torch_placed": "",
+   "roof_hand": "wooden_sword",
+   "swims": "0",
+   "swim_ticks": "0",
+   "handoff": "760",
+   "reason": "both",
+   "M4": "1535",
+   "decisions": "2375",
+   "checks": "24000"
+  },
+  {
+   "seed": "211",
+   "ticks": "23997",
+   "day": "1",
+   "death": "",
+   "logs": "2",
+   "log": "103",
+   "planks": "2059",
+   "stick": "",
+   "crafting_table": "2067",
+   "placed": "2131",
+   "wooden_pickaxe": "",
+   "wooden_sword": "",
+   "equip_wooden_pickaxe": "",
+   "equip_wooden_sword": "",
+   "shelter": "3531",
+   "food": "",
+   "meal": "",
+   "torch": "",
+   "torch_placed": "",
+   "roof_hand": "air",
+   "swims": "0",
+   "swim_ticks": "0",
+   "handoff": "1680",
+   "reason": "drop4",
+   "M4": "0",
+   "decisions": "2906",
+   "checks": "23998"
+  },
+  {
+   "seed": "607",
+   "ticks": "23999",
+   "day": "1",
+   "death": "",
+   "logs": "3",
+   "log": "3414",
+   "planks": "5171",
+   "stick": "5195",
+   "crafting_table": "5203",
+   "placed": "5219",
+   "wooden_pickaxe": "5235",
+   "wooden_sword": "5251",
+   "equip_wooden_pickaxe": "5235",
+   "equip_wooden_sword": "5259",
+   "shelter": "13251",
+   "food": "",
+   "meal": "",
+   "torch": "",
+   "torch_placed": "",
+   "roof_hand": "wooden_sword",
+   "swims": "0",
+   "swim_ticks": "0",
+   "handoff": "5272",
+   "reason": "both",
+   "M4": "1777",
+   "decisions": "2729",
+   "checks": "24000"
+  },
+  {
+   "seed": "401",
+   "ticks": "23998",
+   "day": "1",
+   "death": "",
+   "logs": "0",
+   "log": "",
+   "planks": "",
+   "stick": "",
+   "crafting_table": "",
+   "placed": "",
+   "wooden_pickaxe": "",
+   "wooden_sword": "",
+   "equip_wooden_pickaxe": "",
+   "equip_wooden_sword": "",
+   "shelter": "15451",
+   "food": "",
+   "meal": "",
+   "torch": "",
+   "torch_placed": "",
+   "roof_hand": "other",
+   "swims": "0",
+   "swim_ticks": "0",
+   "handoff": "496",
+   "reason": "injury",
+   "M4": "0",
+   "decisions": "2125",
+   "checks": "23999"
+  }
+ ]
+}

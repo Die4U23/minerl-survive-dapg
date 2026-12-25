@@ -1,0 +1,35 @@
+{
+ "metrics": {
+  "model": "V7.5-Compliant",
+  "days": 9,
+  "median": 23997.5,
+  "log": 6,
+  "craft": 6,
+  "placed": 6,
+  "wooden_pickaxe": 5,
+  "wooden_sword": 6,
+  "tool": 6,
+  "equip_wooden_pickaxe": 5,
+  "equip_wooden_sword": 6,
+  "shelter": 8,
+  "food": 0,
+  "meal": 0,
+  "torch": 0,
+  "torch_placed": 0,
+  "both": 5,
+  "day_both": 5,
+  "tool_roof": 5,
+  "tool_roof_rate": 0.8333333333333334,
+  "deaths": {
+   "other": 1
+  }
+ },
+ "checks": 225563,
+ "gate": {
+  "days": true,
+  "wooden_pickaxe": true,
+  "wooden_sword": true,
+  "shelter": true
+ },
+ "promote": true
+}

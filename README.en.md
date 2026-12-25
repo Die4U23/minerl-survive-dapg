@@ -10,11 +10,29 @@ Can an agent survive from dawn to the next morning while gathering wood, craftin
 
 | Policy | Full day | Median ticks survived | Logs collected | Crafting | Tools crafted | Shelter sealed |
 |---|---:|---:|---:|---:|---:|---:|
-| `random_macro` | 8/10 | 23,968.5 | 0/10 | 0/10 | 0/10 | 10/10 |
-| `V7.5-Compliant` | **9/10** | **23,997.5** | 6/10 | 6/10 | 6/10 | 8/10 |
+| [`random_macro`](results/random_macro.json) | 8/10 | 23,968.5 | 0/10 | 0/10 | 0/10 | 10/10 |
+| [`V7.5-Compliant`](results/policy.json) | **9/10** | **23,997.5** | 6/10 | 6/10 | 6/10 | 8/10 |
 
-- The agent crafted a wooden pickaxe in 5/10 episodes and a wooden sword in 6/10. It sealed a shelter in 5/6 episodes with tools. On seeds `11 / 47 / 83 / 307 / 607`, it crafted and equipped each tool, sealed a shelter and survived the full day.
-- Obtaining food, eating, and crafting and placing torches each scored 0/10. The only death occurred on seed `401` at tick 9,596. The server logged a Creeper explosion. The course classified it as `other`, with 300 air remaining.
+| V7.5-Compliant milestone | Result | How it was counted |
+|---|---:|---|
+| Wooden pickaxe / wooden sword | 5/10 · 6/10 | Episodes in which the agent crafted each tool |
+| Shelter sealed after crafting tools | 5/6 | Among the six episodes with tools |
+| Full day, both tools crafted and equipped, shelter sealed | **5/10** | Seeds `11 / 47 / 83 / 307 / 607` met all conditions |
+| Food obtained / food eaten / torches | 0/10 each | No food collected or eaten and no torches crafted or placed |
+
+The only death occurred on seed `401` at tick 9,596. The server logged a Creeper explosion. The course classified it as `other`, with 300 air remaining. See the [per-seed scores](results/ablation/official.csv), [event evidence](results/ablation/event_evidence.json) and [ablation results](results/ablation/).
+
+## Download the checkpoint and interactive replays
+
+Download the assets from [GitHub Release `v7.5-compliant`](https://github.com/Die4U23/minerl-survive-dapg/releases/tag/v7.5-compliant). Create these paths relative to the repository root as needed.
+
+| Asset | Local path | Usage |
+|---|---|---|
+| [best.pt](https://github.com/Die4U23/minerl-survive-dapg/releases/download/v7.5-compliant/best.pt) | `weights/best.pt` | Frozen checkpoint loaded by `submission.py` |
+| [dashboard.html](https://github.com/Die4U23/minerl-survive-dapg/releases/download/v7.5-compliant/dashboard.html) | `results/dashboard.html` | Open the local dashboard in a browser |
+| Four `seed*.html` files (307, 211, 607, 401) | `results/replay/` | Keep their original filenames so the dashboard links work |
+
+Replays include separate recordings and can differ from scored episodes. For example, the agent survived the full day in the recording for seed `401`. The official table uses the scored run.
 
 ## Policy and training budget
 
@@ -23,7 +41,7 @@ The five modules share a single **2,367,439-byte checkpoint (about 2.37 MB)**. `
 The student learns from scripted demonstrations through behavior cloning (BC). DAgger adds expert corrections on states the student visits. The PPO and DAPG comparison starts from the same checkpoint. DAPG also learns from expert labels on the current rollout.
 
 - The submission's online RL run used **63,762 decision steps / 100 episodes**. The selected `ckpt_75` came from that run at 19,200 steps / 35 episodes, already included in the total.
-- The other four modules used offline supervision and added **0 online RL episodes** each. Separate experiments included the `V7.5-DAPG` ablation with 127 cumulative episodes. That variant was excluded from the submission.
+- The other four modules used offline supervision and added **0 online RL episodes** each. The experimental [`V7.5-DAPG` ablation](results/ablation/v75_dapg_extended.json) reached 127 cumulative episodes and was excluded from the submission. See the [training budget](results/ablation/v7_studies.json).
 
 ## Inference
 

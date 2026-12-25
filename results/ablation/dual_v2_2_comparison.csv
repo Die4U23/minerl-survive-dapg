@@ -1,0 +1,4 @@
+model,days,median,log,craft,placed,wooden_pickaxe,wooden_sword,tool,equip_wooden_pickaxe,equip_wooden_sword,shelter,food,meal,torch,torch_placed,deaths
+A_v2,4,20407.5,6,6,,,,4,,,2,0,0,0,0,"{""was slain by Zombie"": 4, ""drowned"": 2}"
+C_v2,9,23963.0,4,4,,0,0,0,0,0,9,0,0,0,0,"{""was slain by Zombie"": 1}"
+dual_v2_2,9,23998.5,5,5,5,0,3,3,0,3,8,0,0,0,0,"{""night_monster"": 1}"

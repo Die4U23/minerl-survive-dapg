@@ -2,8 +2,23 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-results/
 *.json
+
+# Only the official summaries and text evidence belong in Git.
+results/
+!/results/
+/results/*
+!/results/policy.json
+!/results/noop.json
+!/results/daytime.json
+!/results/random_macro.json
+!/results/ablation/
+/results/ablation/*
+!/results/ablation/*.json
+!/results/ablation/*.csv
+/results/replay/
+/results/dashboard.html
+
 .pytest_cache/
 .mypy_cache/
 release/
@@ -26,6 +41,9 @@ backup-*/
 runs/
 logs/
 weights/
+weights/*.pt
+report.pdf
+pre.pptx
 ASSIGNMENT_AUDIT.md
 LOCAL_TRAINING.md
 requirements-local.lock
@@ -49,7 +67,7 @@ scripts/train_skills.py
 /scripts/check_mock_dagger.py
 /scripts/check_route1_mock.py
 /scripts/check_temperature.py
-/scripts/day2_*.py
+/scripts/day2_*
 /scripts/diagnose_mock_bc.py
 /scripts/probe_instance.py
 /scripts/probe_wheel.sh

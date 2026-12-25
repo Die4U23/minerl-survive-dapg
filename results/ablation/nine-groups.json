@@ -1,0 +1,1193 @@
+{
+  "noop": {
+    "days": 3,
+    "median": 18259.5,
+    "skills": {
+      "log": 0,
+      "craft": 0,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 0,
+      "torch_placed": 0
+    },
+    "deaths": 7,
+    "interrupted": 0,
+    "mean_seconds": 791.7932,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 15846,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 664.193,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 23,
+        "ticks": 16443,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 610.695,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 47,
+        "ticks": 20520,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 867.432,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 83,
+        "ticks": 17346,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 609.342,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 149,
+        "ticks": 23935,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 1542.557,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 211,
+        "ticks": 23951,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 1351.974,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "ticks": 15864,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 475.339,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 401,
+        "ticks": 17239,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 513.328,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 503,
+        "ticks": 19173,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 593.826,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 607,
+        "ticks": 23936,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 689.246,
+        "skills": {},
+        "cause": null
+      }
+    ]
+  },
+  "daytime": {
+    "days": 3,
+    "median": 20722.5,
+    "skills": {
+      "log": 3,
+      "craft": 3,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 0,
+      "torch_placed": 0
+    },
+    "deaths": 7,
+    "interrupted": 0,
+    "mean_seconds": 664.0196,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 23974,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 840.752,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 23,
+        "ticks": 10733,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 337.398,
+        "skills": {},
+        "cause": "drowned"
+      },
+      {
+        "seed": 47,
+        "ticks": 19871,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 747.409,
+        "skills": {
+          "log": 5023,
+          "craft": 5027
+        },
+        "cause": "was shot by Skeleton"
+      },
+      {
+        "seed": 83,
+        "ticks": 23990,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 755.28,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "ticks": 19471,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 856.634,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 211,
+        "ticks": 22172,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 742.346,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 307,
+        "ticks": 17492,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 472.696,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 401,
+        "ticks": 21574,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 624.367,
+        "skills": {},
+        "cause": "drowned"
+      },
+      {
+        "seed": 503,
+        "ticks": 23977,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 777.836,
+        "skills": {
+          "log": 7549,
+          "craft": 7555
+        },
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "ticks": 16529,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 485.478,
+        "skills": {
+          "log": 7545,
+          "craft": 7555
+        },
+        "cause": "was slain by Zombie"
+      }
+    ]
+  },
+  "random_macro": {
+    "days": 8,
+    "median": 23968.5,
+    "skills": {
+      "log": 0,
+      "craft": 0,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 10,
+      "torch_placed": 0
+    },
+    "deaths": 2,
+    "interrupted": 0,
+    "mean_seconds": 575.525,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 23940,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 625.749,
+        "skills": {
+          "shelter": 571
+        },
+        "cause": null
+      },
+      {
+        "seed": 23,
+        "ticks": 3574,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 139.577,
+        "skills": {
+          "shelter": 691
+        },
+        "cause": "drowned"
+      },
+      {
+        "seed": 47,
+        "ticks": 23983,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 597.884,
+        "skills": {
+          "shelter": 1027
+        },
+        "cause": null
+      },
+      {
+        "seed": 83,
+        "ticks": 23974,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 612.834,
+        "skills": {
+          "shelter": 1147
+        },
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "ticks": 23963,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 811.18,
+        "skills": {
+          "shelter": 1187
+        },
+        "cause": null
+      },
+      {
+        "seed": 211,
+        "ticks": 19417,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 539.823,
+        "skills": {
+          "shelter": 1179
+        },
+        "cause": "was shot by Skeleton"
+      },
+      {
+        "seed": 307,
+        "ticks": 23998,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 580.786,
+        "skills": {
+          "shelter": 2883
+        },
+        "cause": null
+      },
+      {
+        "seed": 401,
+        "ticks": 23993,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 573.201,
+        "skills": {
+          "shelter": 379
+        },
+        "cause": null
+      },
+      {
+        "seed": 503,
+        "ticks": 23976,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 654.782,
+        "skills": {
+          "shelter": 795
+        },
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "ticks": 23933,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 619.434,
+        "skills": {
+          "shelter": 7315
+        },
+        "cause": null
+      }
+    ]
+  },
+  "A_v1": {
+    "days": 6,
+    "median": 23936.0,
+    "skills": {
+      "log": 4,
+      "craft": 4,
+      "tool": 2,
+      "food": 0,
+      "meal": 0,
+      "shelter": 0,
+      "torch_placed": 0
+    },
+    "deaths": 4,
+    "interrupted": 0,
+    "mean_seconds": 577.5468,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 9333,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 349.983,
+        "skills": {},
+        "cause": "drowned"
+      },
+      {
+        "seed": 23,
+        "ticks": 13331,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 444.08,
+        "skills": {},
+        "cause": "drowned"
+      },
+      {
+        "seed": 47,
+        "ticks": 23961,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 683.798,
+        "skills": {
+          "log": 4209,
+          "craft": 4235
+        },
+        "cause": null
+      },
+      {
+        "seed": 83,
+        "ticks": 23981,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 626.748,
+        "skills": {
+          "log": 705,
+          "craft": 731,
+          "tool": 4875
+        },
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "ticks": 9245,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 482.125,
+        "skills": {
+          "log": 160,
+          "craft": 163
+        },
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 211,
+        "ticks": 23930,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 733.931,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "ticks": 23991,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 641.699,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 401,
+        "ticks": 23980,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 619.226,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 503,
+        "ticks": 23942,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 666.397,
+        "skills": {
+          "log": 4585,
+          "craft": 4611,
+          "tool": 4883
+        },
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "ticks": 16375,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 527.481,
+        "skills": {},
+        "cause": "was shot by Skeleton"
+      }
+    ]
+  },
+  "B_ppo": {
+    "days": 4,
+    "median": 17127.0,
+    "skills": {
+      "log": 1,
+      "craft": 0,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 2,
+      "torch_placed": 0
+    },
+    "deaths": 6,
+    "interrupted": 0,
+    "mean_seconds": 504.8718,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 12883,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 408.425,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 23,
+        "ticks": 16974,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 459.651,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 47,
+        "ticks": 23965,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 604.55,
+        "skills": {
+          "shelter": 17507
+        },
+        "cause": null
+      },
+      {
+        "seed": 83,
+        "ticks": 5156,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 179.599,
+        "skills": {},
+        "cause": "was slain by Wolf"
+      },
+      {
+        "seed": 149,
+        "ticks": 15451,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 551.247,
+        "skills": {
+          "log": 620
+        },
+        "cause": "was shot by Skeleton"
+      },
+      {
+        "seed": 211,
+        "ticks": 23956,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 777.832,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "ticks": 15351,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 405.974,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 401,
+        "ticks": 17280,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 481.317,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 503,
+        "ticks": 23971,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 629.748,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "ticks": 23944,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 550.375,
+        "skills": {
+          "shelter": 23067
+        },
+        "cause": null
+      }
+    ]
+  },
+  "C_v1": {
+    "days": 7,
+    "median": 23978.0,
+    "skills": {
+      "log": 0,
+      "craft": 0,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 1,
+      "torch_placed": 0
+    },
+    "deaths": 3,
+    "interrupted": 0,
+    "mean_seconds": 568.3663,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 23996,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 569.933,
+        "skills": {
+          "shelter": 23051
+        },
+        "cause": null
+      },
+      {
+        "seed": 23,
+        "ticks": 16200,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 434.466,
+        "skills": {},
+        "cause": "was slain by Spider"
+      },
+      {
+        "seed": 47,
+        "ticks": 23976,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 562.912,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 83,
+        "ticks": 23988,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 520.522,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "ticks": 23979,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 736.522,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 211,
+        "ticks": 23999,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 646.468,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "ticks": 20542,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 503.0,
+        "skills": {},
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 401,
+        "ticks": 23977,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 531.374,
+        "skills": {},
+        "cause": null
+      },
+      {
+        "seed": 503,
+        "ticks": 22506,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 558.355,
+        "skills": {},
+        "cause": "tried to swim in lava"
+      },
+      {
+        "seed": 607,
+        "ticks": 23986,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 620.111,
+        "skills": {},
+        "cause": null
+      }
+    ]
+  },
+  "A_v2": {
+    "days": 4,
+    "median": 20407.5,
+    "skills": {
+      "log": 6,
+      "craft": 6,
+      "tool": 4,
+      "food": 0,
+      "meal": 0,
+      "shelter": 2,
+      "torch_placed": 0
+    },
+    "deaths": 6,
+    "interrupted": 0,
+    "mean_seconds": 557.9593,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 18408,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 625.815,
+        "skills": {
+          "log": 3107,
+          "craft": 4019,
+          "tool": 4387
+        },
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 23,
+        "ticks": 3972,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 161.278,
+        "skills": {},
+        "cause": "drowned"
+      },
+      {
+        "seed": 47,
+        "ticks": 17948,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 551.717,
+        "skills": {
+          "log": 3176,
+          "craft": 3195,
+          "tool": 13259
+        },
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 83,
+        "ticks": 23994,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 722.951,
+        "skills": {
+          "log": 1198,
+          "craft": 1419,
+          "tool": 6371
+        },
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "ticks": 22407,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 860.222,
+        "skills": {
+          "log": 4378,
+          "craft": 4651
+        },
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 211,
+        "ticks": 23979,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 597.017,
+        "skills": {
+          "shelter": 23147
+        },
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "ticks": 23999,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 506.564,
+        "skills": {
+          "shelter": 8347
+        },
+        "cause": null
+      },
+      {
+        "seed": 401,
+        "ticks": 13216,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 380.77,
+        "skills": {},
+        "cause": "drowned"
+      },
+      {
+        "seed": 503,
+        "ticks": 23998,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 697.392,
+        "skills": {
+          "log": 1712,
+          "craft": 1763,
+          "tool": 2427
+        },
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "ticks": 14946,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 475.867,
+        "skills": {
+          "log": 3094,
+          "craft": 3115
+        },
+        "cause": "was slain by Zombie"
+      }
+    ]
+  },
+  "C_v2": {
+    "days": 9,
+    "median": 23963.0,
+    "skills": {
+      "log": 4,
+      "craft": 4,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 9,
+      "torch_placed": 0
+    },
+    "deaths": 1,
+    "interrupted": 0,
+    "mean_seconds": 573.0354,
+    "rows": [
+      {
+        "seed": 11,
+        "ticks": 23933,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 610.042,
+        "skills": {
+          "shelter": 12899
+        },
+        "cause": null
+      },
+      {
+        "seed": 23,
+        "ticks": 23974,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 612.438,
+        "skills": {
+          "shelter": 15811
+        },
+        "cause": null
+      },
+      {
+        "seed": 47,
+        "ticks": 23986,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 591.216,
+        "skills": {
+          "log": 2845,
+          "craft": 2851,
+          "shelter": 12947
+        },
+        "cause": null
+      },
+      {
+        "seed": 83,
+        "ticks": 23994,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 605.16,
+        "skills": {
+          "log": 636,
+          "craft": 651,
+          "shelter": 13259
+        },
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "ticks": 10951,
+        "day": false,
+        "alive": false,
+        "status": "completed",
+        "seconds": 462.09,
+        "skills": {
+          "log": 468,
+          "craft": 539
+        },
+        "cause": "was slain by Zombie"
+      },
+      {
+        "seed": 211,
+        "ticks": 23952,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 670.094,
+        "skills": {
+          "shelter": 14883
+        },
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "ticks": 23991,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 499.29,
+        "skills": {
+          "shelter": 13459
+        },
+        "cause": null
+      },
+      {
+        "seed": 401,
+        "ticks": 23997,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 593.946,
+        "skills": {
+          "shelter": 12243
+        },
+        "cause": null
+      },
+      {
+        "seed": 503,
+        "ticks": 23951,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 569.063,
+        "skills": {
+          "shelter": 14755
+        },
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "ticks": 23950,
+        "day": true,
+        "alive": true,
+        "status": "completed",
+        "seconds": 517.015,
+        "skills": {
+          "log": 1826,
+          "craft": 1859,
+          "shelter": 13067
+        },
+        "cause": null
+      }
+    ]
+  },
+  "C_v3": {
+    "days": 6,
+    "median": 23994.0,
+    "skills": {
+      "log": 6,
+      "craft": 6,
+      "tool": 0,
+      "food": 0,
+      "meal": 0,
+      "shelter": 6,
+      "torch_placed": 0
+    },
+    "deaths": 4,
+    "interrupted": 0,
+    "mean_seconds": 635.3686,
+    "rows": [
+      {
+        "seed": 11,
+        "status": "completed",
+        "ticks": 13756,
+        "day": false,
+        "alive": false,
+        "skills": {
+          "shelter": 13131
+        },
+        "seconds": 549.852,
+        "cause": "drowned"
+      },
+      {
+        "seed": 23,
+        "status": "completed",
+        "ticks": 2698,
+        "day": false,
+        "alive": false,
+        "skills": {},
+        "seconds": 179.619,
+        "cause": "drowned"
+      },
+      {
+        "seed": 47,
+        "status": "completed",
+        "ticks": 23998,
+        "day": true,
+        "alive": true,
+        "skills": {
+          "log": 3114,
+          "craft": 3139,
+          "shelter": 15219
+        },
+        "seconds": 751.662,
+        "cause": null
+      },
+      {
+        "seed": 83,
+        "status": "completed",
+        "ticks": 23997,
+        "day": true,
+        "alive": true,
+        "skills": {
+          "log": 414,
+          "craft": 531,
+          "shelter": 15003
+        },
+        "seconds": 670.556,
+        "cause": null
+      },
+      {
+        "seed": 149,
+        "status": "completed",
+        "ticks": 23991,
+        "day": true,
+        "alive": true,
+        "skills": {
+          "log": 898,
+          "craft": 2819,
+          "shelter": 13331
+        },
+        "seconds": 1151.794,
+        "cause": null
+      },
+      {
+        "seed": 211,
+        "status": "completed",
+        "ticks": 23998,
+        "day": true,
+        "alive": true,
+        "skills": {
+          "log": 178,
+          "craft": 211,
+          "shelter": 16347
+        },
+        "seconds": 749.232,
+        "cause": null
+      },
+      {
+        "seed": 307,
+        "status": "completed",
+        "ticks": 16268,
+        "day": false,
+        "alive": false,
+        "skills": {},
+        "seconds": 505.588,
+        "cause": "was blown up by Creeper"
+      },
+      {
+        "seed": 401,
+        "status": "completed",
+        "ticks": 5378,
+        "day": false,
+        "alive": false,
+        "skills": {},
+        "seconds": 267.774,
+        "cause": "was blown up by Creeper"
+      },
+      {
+        "seed": 503,
+        "status": "completed",
+        "ticks": 23999,
+        "day": true,
+        "alive": true,
+        "skills": {
+          "log": 1395,
+          "craft": 1611
+        },
+        "seconds": 748.723,
+        "cause": null
+      },
+      {
+        "seed": 607,
+        "status": "completed",
+        "ticks": 23999,
+        "day": true,
+        "alive": true,
+        "skills": {
+          "log": 2908,
+          "craft": 2931,
+          "shelter": 15667
+        },
+        "seconds": 778.886,
+        "cause": null
+      }
+    ]
+  }
+}

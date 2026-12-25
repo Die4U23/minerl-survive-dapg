@@ -1,0 +1,11 @@
+seed,ticks,day,death,server,logs,planks,stick,crafting_table,wooden_pickaxe,wooden_sword,torch,placed,equipped,shelter,meal,gate_total,gate,longest,longest_action,unchanged,shadow_steps,mismatch,seconds,replay
+11,23998,True,,[],0,0,0,0,0,0,0,0,{},14867,,0,{},0,,0,23998,0,726.29,False
+23,23999,True,,[],0,0,0,0,0,0,0,0,{},13579,,0,{},0,,0,23999,0,628.89,False
+47,23998,True,,[],1,4,0,1,0,0,0,1,{},14067,,0,{},1,craft_planks,1,23998,0,596.95,False
+83,20999,False,night_monster,"[""was slain by Zombie""]",3,12,4,2,0,1,0,2,"{""wooden_sword"": 10147}",,,2,"{""craft_stick"": 1, ""craft_sword"": 1}",1,craft_planks,1,10112,0,571.36,False
+149,23999,True,,[],2,8,4,1,0,1,0,1,"{""wooden_sword"": 2683}",,,2,"{""craft_stick"": 1, ""craft_sword"": 1}",1,craft_planks,1,2664,0,922.37,False
+211,23998,True,,[],2,8,0,2,0,0,0,2,{},13547,,0,{},1,craft_planks,1,23998,0,619.15,False
+307,23995,True,,[],0,0,0,0,0,0,0,0,{},13627,,0,{},0,,0,23995,0,534.42,False
+401,23999,True,,[],0,0,0,0,0,0,0,0,{},10371,,0,{},0,,0,23999,0,588.53,False
+503,23999,True,,[],0,0,0,0,0,0,0,0,{},15027,,0,{},0,,0,23999,0,686.42,False
+607,23999,True,,[],2,8,4,1,0,1,0,1,"{""wooden_sword"": 3395}",13291,,2,"{""craft_stick"": 1, ""craft_sword"": 1}",1,craft_planks,1,3376,0,716.13,True

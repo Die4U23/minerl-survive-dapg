@@ -1,0 +1,115 @@
+{
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 12883,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 19,
+      "alive": false,
+      "completed_day": false
+    },
+    {
+      "seed": 23,
+      "survival_steps": 16974,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 19,
+      "alive": false,
+      "completed_day": false
+    },
+    {
+      "seed": 47,
+      "survival_steps": 23965,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 83,
+      "survival_steps": 5156,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 20,
+      "alive": false,
+      "completed_day": false
+    },
+    {
+      "seed": 149,
+      "survival_steps": 15451,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false
+    },
+    {
+      "seed": 211,
+      "survival_steps": 23956,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 307,
+      "survival_steps": 15351,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false
+    },
+    {
+      "seed": 401,
+      "survival_steps": 17280,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false
+    },
+    {
+      "seed": 503,
+      "survival_steps": 23971,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 607,
+      "survival_steps": 23944,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    }
+  ],
+  "median_survival_steps": 17127.0,
+  "survived_day_count": 4,
+  "completed_day_count": 4,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "pov_size": [
+    64,
+    64
+  ]
+}

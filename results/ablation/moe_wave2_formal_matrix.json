@@ -1,0 +1,282 @@
+{
+ "explore": {
+  "Expert": {
+   "wins": 3,
+   "mean_return": 15.333333333333334,
+   "milestones": {
+    "dist8": 3,
+    "dist16": 3,
+    "dist32": 3,
+    "unhurt": 3
+   }
+  },
+  "C_v2": {
+   "wins": 0,
+   "mean_return": 0.3166666666666667,
+   "milestones": {
+    "dist8": 2,
+    "unhurt": 1
+   }
+  },
+  "C_v3": {
+   "wins": 0,
+   "mean_return": 2.0,
+   "milestones": {
+    "dist8": 1,
+    "unhurt": 1
+   }
+  },
+  "MoE": {
+   "wins": 2,
+   "mean_return": 1.7999999999999996,
+   "milestones": {
+    "dist8": 3,
+    "dist16": 2,
+    "dist32": 2,
+    "unhurt": 2
+   }
+  }
+ },
+ "homing": {
+  "Expert": {
+   "wins": 3,
+   "mean_return": 25.0,
+   "milestones": {
+    "out24": 3,
+    "home": 3,
+    "unhurt": 3
+   }
+  },
+  "C_v2": {
+   "wins": 0,
+   "mean_return": 0.0,
+   "milestones": {}
+  },
+  "C_v3": {
+   "wins": 0,
+   "mean_return": -11.166666666666666,
+   "milestones": {}
+  },
+  "MoE": {
+   "wins": 3,
+   "mean_return": 24.666666666666668,
+   "milestones": {
+    "out24": 3,
+    "home": 3,
+    "unhurt": 3
+   }
+  }
+ },
+ "shelter": {
+  "Expert": {
+   "wins": 2,
+   "mean_return": 22.666666666666668,
+   "milestones": {
+    "dig1": 2,
+    "dig2": 2,
+    "dig3": 2,
+    "sealed": 2,
+    "stay": 2
+   }
+  },
+  "C_v2": {
+   "wins": 0,
+   "mean_return": -13.889000000000001,
+   "milestones": {}
+  },
+  "C_v3": {
+   "wins": 0,
+   "mean_return": 3.3333333333333335,
+   "milestones": {
+    "dig1": 1
+   }
+  },
+  "MoE": {
+   "wins": 2,
+   "mean_return": 27.0,
+   "milestones": {
+    "dig1": 3,
+    "dig2": 3,
+    "dig3": 3,
+    "sealed": 2,
+    "stay": 2
+   }
+  }
+ },
+ "nightfall": {
+  "Expert": {
+   "wins": 2,
+   "mean_return": 15.235666666666667,
+   "milestones": {
+    "log3": 2,
+    "table": 2,
+    "shelter": 2,
+    "dusk": 3,
+    "night": 2
+   }
+  },
+  "C_v2": {
+   "wins": 2,
+   "mean_return": 1.0,
+   "milestones": {
+    "dusk": 2,
+    "night": 2,
+    "log3": 1,
+    "table": 1
+   }
+  },
+  "C_v3": {
+   "wins": 2,
+   "mean_return": -5.7219999999999995,
+   "milestones": {
+    "dusk": 2,
+    "night": 2,
+    "log3": 1,
+    "table": 1
+   }
+  },
+  "MoE": {
+   "wins": 1,
+   "mean_return": -34.666666666666664,
+   "milestones": {
+    "dusk": 2,
+    "night": 1
+   }
+  }
+ },
+ "wood": {
+  "Expert": {
+   "wins": 2,
+   "mean_return": 18.065,
+   "milestones": {
+    "log1": 2,
+    "log3": 2,
+    "log5": 2
+   }
+  },
+  "C_v2": {
+   "wins": 0,
+   "mean_return": 2.0486666666666666,
+   "milestones": {}
+  },
+  "C_v3": {
+   "wins": 0,
+   "mean_return": -6.3406666666666665,
+   "milestones": {
+    "log1": 1
+   }
+  },
+  "MoE": {
+   "wins": 0,
+   "mean_return": -8.839333333333334,
+   "milestones": {}
+  }
+ },
+ "craft": {
+  "Expert": {
+   "wins": 2,
+   "mean_return": 20.031333333333333,
+   "milestones": {
+    "log1": 2,
+    "log3": 2,
+    "planks": 2,
+    "stick": 2,
+    "table": 2,
+    "placed": 2
+   }
+  },
+  "C_v2": {
+   "wins": 2,
+   "mean_return": 15.403,
+   "milestones": {
+    "log1": 2,
+    "planks": 2,
+    "table": 2,
+    "placed": 2
+   }
+  },
+  "C_v3": {
+   "wins": 1,
+   "mean_return": -3.9299999999999997,
+   "milestones": {
+    "log1": 1,
+    "planks": 1,
+    "table": 1,
+    "placed": 1
+   }
+  },
+  "MoE": {
+   "wins": 1,
+   "mean_return": 0.8829999999999997,
+   "milestones": {
+    "log1": 2,
+    "planks": 1,
+    "stick": 1,
+    "table": 1,
+    "placed": 1,
+    "log3": 2
+   }
+  }
+ },
+ "tools": {
+  "Expert": {
+   "wins": 2,
+   "mean_return": 24.028,
+   "milestones": {
+    "log3": 2,
+    "table": 2,
+    "placed": 2,
+    "sword": 2,
+    "wield": 2,
+    "pickaxe": 2
+   }
+  },
+  "C_v2": {
+   "wins": 0,
+   "mean_return": -10.971,
+   "milestones": {}
+  },
+  "C_v3": {
+   "wins": 0,
+   "mean_return": -4.211333333333333,
+   "milestones": {
+    "log3": 2,
+    "table": 2,
+    "placed": 2
+   }
+  },
+  "MoE": {
+   "wins": 0,
+   "mean_return": -10.097000000000001,
+   "milestones": {}
+  }
+ },
+ "torch": {
+  "Expert": {
+   "wins": 2,
+   "mean_return": 36.025333333333336,
+   "milestones": {
+    "pickaxe": 2,
+    "cobble": 2,
+    "coal": 2,
+    "torch": 2,
+    "light": 2
+   }
+  },
+  "C_v2": {
+   "wins": 0,
+   "mean_return": -11.302,
+   "milestones": {}
+  },
+  "C_v3": {
+   "wins": 0,
+   "mean_return": -22.125666666666667,
+   "milestones": {}
+  },
+  "MoE": {
+   "wins": 0,
+   "mean_return": -14.777666666666667,
+   "milestones": {}
+  }
+ }
+}

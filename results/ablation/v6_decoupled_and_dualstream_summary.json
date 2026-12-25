@@ -1,0 +1,651 @@
+{
+  "vision": {
+    "wood_in_fov": {
+      "rows": 1954,
+      "tp": 372,
+      "positives": 472,
+      "predictions": 550,
+      "recall": 0.788135593220339,
+      "precision": 0.6763636363636364,
+      "f1": 0.7279843444227005
+    },
+    "crosshair_on_wood": {
+      "rows": 1954,
+      "tp": 42,
+      "positives": 144,
+      "predictions": 58,
+      "recall": 0.2916666666666667,
+      "precision": 0.7241379310344828,
+      "f1": 0.4158415841584158
+    },
+    "enter_water_next_forward": {
+      "rows": 534,
+      "tp": 3,
+      "positives": 7,
+      "predictions": 3,
+      "recall": 0.42857142857142855,
+      "precision": 1.0,
+      "f1": 0.6
+    },
+    "sector": {
+      "correct": 1552,
+      "accuracy": 0.7942681908607483,
+      "visible_correct": 221,
+      "visible_n": 472,
+      "visible_accuracy": 0.4682203531265259,
+      "confusion": [
+        [
+          1331,
+          10,
+          137,
+          4
+        ],
+        [
+          7,
+          16,
+          2,
+          3
+        ],
+        [
+          71,
+          4,
+          176,
+          6
+        ],
+        [
+          18,
+          0,
+          140,
+          29
+        ]
+      ],
+      "per_class": [
+        {
+          "rows": 1954,
+          "tp": 1331,
+          "positives": 1482,
+          "predictions": 1427,
+          "recall": 0.898110661268556,
+          "precision": 0.9327259985984583,
+          "f1": 0.9150910965967687
+        },
+        {
+          "rows": 1954,
+          "tp": 16,
+          "positives": 28,
+          "predictions": 30,
+          "recall": 0.5714285714285714,
+          "precision": 0.5333333333333333,
+          "f1": 0.5517241379310345
+        },
+        {
+          "rows": 1954,
+          "tp": 176,
+          "positives": 257,
+          "predictions": 455,
+          "recall": 0.6848249027237354,
+          "precision": 0.3868131868131868,
+          "f1": 0.4943820224719101
+        },
+        {
+          "rows": 1954,
+          "tp": 29,
+          "positives": 187,
+          "predictions": 42,
+          "recall": 0.15508021390374332,
+          "precision": 0.6904761904761905,
+          "f1": 0.25327510917030566
+        }
+      ]
+    }
+  },
+  "masked_state_head_tp_n_pred": {
+    "noop": [
+      0,
+      0,
+      0
+    ],
+    "forward": [
+      2901,
+      4724,
+      6008
+    ],
+    "forward_jump": [
+      3859,
+      8721,
+      6071
+    ],
+    "back": [
+      0,
+      12,
+      0
+    ],
+    "turn_left": [
+      49,
+      862,
+      2144
+    ],
+    "turn_right": [
+      37,
+      934,
+      2763
+    ],
+    "turn_left_big": [
+      1287,
+      4574,
+      4325
+    ],
+    "turn_right_big": [
+      1596,
+      5603,
+      4911
+    ],
+    "look_up": [
+      29,
+      564,
+      189
+    ],
+    "look_down": [
+      26,
+      176,
+      125
+    ],
+    "look_level": [
+      20,
+      609,
+      184
+    ],
+    "attack": [
+      45,
+      292,
+      253
+    ],
+    "chop": [
+      211,
+      873,
+      662
+    ],
+    "use": [
+      0,
+      0,
+      0
+    ],
+    "sneak": [
+      9891,
+      9893,
+      9920
+    ],
+    "craft_planks": [
+      82,
+      95,
+      237
+    ],
+    "craft_stick": [
+      26,
+      31,
+      56
+    ],
+    "craft_table": [
+      26,
+      27,
+      141
+    ],
+    "craft_torch": [
+      2,
+      2,
+      2
+    ],
+    "place_table": [
+      369,
+      428,
+      693
+    ],
+    "craft_pickaxe": [
+      12,
+      12,
+      12
+    ],
+    "craft_sword": [
+      21,
+      21,
+      22
+    ],
+    "equip_sword": [
+      19,
+      19,
+      91
+    ],
+    "equip_pickaxe": [
+      6,
+      10,
+      25
+    ],
+    "equip_meat": [
+      3,
+      3,
+      3
+    ],
+    "eat": [
+      0,
+      0,
+      0
+    ],
+    "dig_down": [
+      620,
+      993,
+      819
+    ],
+    "seal_above": [
+      3,
+      9,
+      7
+    ],
+    "place_torch": [
+      2,
+      2,
+      2
+    ],
+    "craft_furnace": [
+      0,
+      0,
+      0
+    ],
+    "place_furnace": [
+      0,
+      0,
+      0
+    ],
+    "smelt_meat": [
+      0,
+      0,
+      0
+    ],
+    "sprint_jump": [
+      63,
+      460,
+      284
+    ],
+    "basic": [
+      134,
+      153,
+      434
+    ],
+    "supp_eat": [
+      2,
+      2,
+      2
+    ],
+    "correct": 21205,
+    "illegal": 0
+  },
+  "v61": {
+    "base": {
+      "n": 4,
+      "days": 2,
+      "tools": 0,
+      "log3": 1,
+      "converted": 0,
+      "take": 0,
+      "shadow": 0,
+      "mismatch": 0
+    },
+    "dual": {
+      "n": 4,
+      "days": 1,
+      "tools": 0,
+      "log3": 0,
+      "converted": 0,
+      "take": 1,
+      "shadow": 39371,
+      "mismatch": 0
+    }
+  },
+  "v61_mask": {
+    "seeds": [
+      101,
+      102,
+      4301,
+      4302,
+      4303,
+      4304,
+      4305,
+      4306
+    ],
+    "rows": 39949,
+    "mismatched_rows": 0,
+    "different_bits": 0,
+    "per_action": {},
+    "teacher_invalid": 0,
+    "old_valid_fraction": 0.5906432216227205,
+    "new_valid_fraction": 0.5906432216227205,
+    "raw": {
+      "illegal_ref": 1225,
+      "illegal_new": 1225,
+      "correct": 20771
+    },
+    "old": {
+      "illegal_ref": 0,
+      "illegal_new": 0,
+      "correct": 21205
+    },
+    "standard": {
+      "illegal_ref": 0,
+      "illegal_new": 0,
+      "correct": 21205
+    }
+  },
+  "v62_food_experiment": {
+    "actual": {
+      "skill": "craft_stick",
+      "prob": 1.5540646103318068e-08,
+      "stick_logit": -17.979806900024414
+    },
+    "swaps": {
+      "1": {
+        "index": 1,
+        "before": 0.8500000238418579,
+        "after": 1.0,
+        "skill": "craft_stick",
+        "prob": 0.9890581965446472,
+        "stick_logit": 4.504161357879639
+      },
+      "9": {
+        "index": 9,
+        "before": -0.125,
+        "after": 0.125,
+        "skill": "craft_stick",
+        "prob": 1.1072282646296117e-08,
+        "stick_logit": -18.31882095336914
+      },
+      "10": {
+        "index": 10,
+        "before": 0.09026861190795898,
+        "after": 0.13115087151527405,
+        "skill": "craft_stick",
+        "prob": 1.6144126036010675e-08,
+        "stick_logit": -17.941709518432617
+      },
+      "11": {
+        "index": 11,
+        "before": 0.37566667795181274,
+        "after": 0.20000000298023224,
+        "skill": "craft_stick",
+        "prob": 1.5456516067047232e-08,
+        "stick_logit": -17.9852352142334
+      },
+      "14": {
+        "index": 14,
+        "before": 3.2748294093859487e-12,
+        "after": 0.0,
+        "skill": "craft_stick",
+        "prob": 1.5540646103318068e-08,
+        "stick_logit": -17.979806900024414
+      },
+      "15": {
+        "index": 15,
+        "before": 0.625,
+        "after": 0.25,
+        "skill": "craft_stick",
+        "prob": 1.3501458617781736e-08,
+        "stick_logit": -18.120468139648438
+      },
+      "54": {
+        "index": 54,
+        "before": 0.09026861190795898,
+        "after": 0.13115087151527405,
+        "skill": "craft_stick",
+        "prob": 1.588498577120845e-08,
+        "stick_logit": -17.9578914642334
+      }
+    }
+  },
+  "v621_dp": {
+    "tp_max_at_required_precision": 3,
+    "n": 12,
+    "best_precision_at_required_recall": 0.5238095238095238,
+    "min_fp_by_tp": {
+      "0": 0,
+      "3": 0,
+      "2": 0,
+      "5": 1,
+      "1": 0,
+      "4": 1,
+      "6": 1,
+      "7": 2,
+      "8": 2,
+      "9": 3,
+      "10": 9,
+      "11": 10,
+      "12": 2966
+    }
+  },
+  "v621_invariance": {
+    "base-81": {
+      "tests": 25,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    "dual-85": {
+      "tests": 25,
+      "max_abs_diff": 0.0,
+      "passed": true
+    },
+    "synthetic-8-planks": {
+      "tests": 25,
+      "max_abs_diff": 0.0,
+      "passed": true
+    }
+  },
+  "v622_calibration": {
+    "negative": 39304,
+    "fp": 2,
+    "fpr": 5.08854060655404e-05,
+    "take": 234,
+    "correct": 231,
+    "metrics": {
+      "craft_planks": {
+        "n": 95,
+        "pred": 92,
+        "tp": 91,
+        "precision": 0.9891304347826086,
+        "recall": 0.9578947368421052
+      },
+      "craft_stick": {
+        "n": 31,
+        "pred": 29,
+        "tp": 29,
+        "precision": 1.0,
+        "recall": 0.9354838709677419
+      },
+      "craft_table": {
+        "n": 27,
+        "pred": 18,
+        "tp": 16,
+        "precision": 0.8888888888888888,
+        "recall": 0.5925925925925926
+      },
+      "craft_torch": {
+        "n": 2,
+        "pred": 2,
+        "tp": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "place_table": {
+        "n": 428,
+        "pred": 38,
+        "tp": 38,
+        "precision": 1.0,
+        "recall": 0.08878504672897196
+      },
+      "craft_pickaxe": {
+        "n": 12,
+        "pred": 12,
+        "tp": 12,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "craft_sword": {
+        "n": 21,
+        "pred": 21,
+        "tp": 21,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "equip_sword": {
+        "n": 19,
+        "pred": 19,
+        "tp": 19,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "equip_pickaxe": {
+        "n": 10,
+        "pred": 3,
+        "tp": 3,
+        "precision": 1.0,
+        "recall": 0.3
+      },
+      "basic": {
+        "n": 153,
+        "pred": 139,
+        "tp": 136,
+        "precision": 0.9784172661870504,
+        "recall": 0.8888888888888888
+      }
+    }
+  },
+  "thresholds": {
+    "craft_planks": 0.5,
+    "craft_stick": 0.5,
+    "craft_table": 0.9980000257492065,
+    "craft_torch": 0.5,
+    "place_table": 0.7979999780654907,
+    "craft_pickaxe": 0.5,
+    "craft_sword": 0.5,
+    "equip_sword": 0.8309999704360962,
+    "equip_pickaxe": 0.5
+  },
+  "latency": [
+    {
+      "mode": "unbound",
+      "n": 2000,
+      "taken": 10,
+      "ms_p50_p95_p99": [
+        0.7239960000000001,
+        3.3439269499999997,
+        5.964089349999997
+      ],
+      "mean_ms": 1.1224621554999998
+    },
+    {
+      "mode": "cpu6",
+      "n": 2000,
+      "taken": 10,
+      "ms_p50_p95_p99": [
+        0.7109615,
+        2.0120545,
+        6.354358619999999
+      ],
+      "mean_ms": 0.982885132
+    }
+  ],
+  "verification": {
+    "threads": 1,
+    "size": 1909124,
+    "params": 4114,
+    "weights_max_abs_diff": 0.0,
+    "non_take": 39715,
+    "take": 234,
+    "max_abs_diff": 0.0,
+    "mismatch": 0,
+    "head_calls": 26075,
+    "checks": {
+      "stick": true,
+      "pick": true,
+      "sword": true,
+      "basic": true,
+      "neg": true
+    },
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "development": {
+    "base": {
+      "days": 4,
+      "eligible": 3,
+      "converted": 0,
+      "rate": 0.0,
+      "tools": 0,
+      "max_repeat": 6,
+      "skills": {
+        "log": 4,
+        "log3": 2,
+        "planks": 4,
+        "stick": 0,
+        "crafting_table": 4,
+        "placed": 4,
+        "wooden_pickaxe": 0,
+        "wooden_sword": 0,
+        "equip_wooden_pickaxe": 0,
+        "equip_wooden_sword": 0,
+        "shelter": 4,
+        "meal": 0
+      },
+      "gate": 0,
+      "shadow": 0,
+      "mismatch": 0
+    },
+    "dual": {
+      "days": 5,
+      "eligible": 4,
+      "converted": 2,
+      "rate": 0.5,
+      "tools": 2,
+      "max_repeat": 2,
+      "skills": {
+        "log": 4,
+        "log3": 2,
+        "planks": 4,
+        "stick": 3,
+        "crafting_table": 4,
+        "placed": 4,
+        "wooden_pickaxe": 1,
+        "wooden_sword": 2,
+        "equip_wooden_pickaxe": 1,
+        "equip_wooden_sword": 2,
+        "shelter": 4,
+        "meal": 0
+      },
+      "gate": 4,
+      "shadow": 79443,
+      "mismatch": 0
+    }
+  },
+  "dev_criteria": {
+    "conversion": false,
+    "tools": true,
+    "repeats": true,
+    "survival": true,
+    "shadow": true
+  },
+  "formal": {
+    "days": 9,
+    "crafted": 3,
+    "max_run": 1,
+    "shadow_steps": 184138,
+    "mismatch": 0,
+    "gate": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "selected": "dual_v2_2.pt",
+    "gate_total": 6,
+    "replays": [
+      607
+    ]
+  }
+}
